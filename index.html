@@ -194,7 +194,7 @@ footer{font-size:14px;color:var(--mute)}
 <p id="sentence" style="max-width:none"></p>
 <div class="fig"><svg id="chart" role="img"></svg></div>
 <div class="legend" id="legend"></div>
-<div class="note"><span data-i="cn1">Valores depois do imposto sobre os juros. Sua alíquota marginal:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas de poupança dos bancos de 9/12/2026; depósito a prazo é estimativa: confirme antes de decidir.</span></div>
+<div class="note"><span data-i="cn1">Valores depois do imposto sobre os juros. Sua alíquota marginal:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas dos bancos tiradas das páginas oficiais em 9/12/2026: confirme antes de decidir.</span></div>
 </div>
 </div>
 </div>
@@ -254,7 +254,7 @@ footer{font-size:14px;color:var(--mute)}
 <h2 data-i="bk_h">O mesmo dinheiro em outros bancos</h2>
 <p><span data-i="bk_p1">Saldo ao fim de</span> <span class="yy"></span> <span class="yw"></span> <span data-i="bk_p2">na principal conta de poupança de cada banco, com os seus valores e já com imposto. A maioria só paga a taxa alta se você cumprir regras todo mês, por isso mostramos os dois casos. Todos têm a mesma garantia do governo até A$250 mil.</span></p>
 <div class="scroll panel" style="padding:8px 14px"><table class="stack" id="btbl"><thead><tr><th data-i="bt1">Banco e conta</th><th class="n" data-i="bt2">Cumprindo regras</th><th class="n" data-i="bt3">Saldo final</th><th class="n" data-i="bt4">Sem cumprir</th><th class="n" data-i="bt5">Saldo final</th><th class="n" data-i="bt6">Vs. hoje</th></tr></thead><tbody></tbody></table></div>
-<p class="note" data-i="bk_n">Taxas das poupanças tiradas das páginas oficiais dos bancos em 9 de dezembro de 2026. Os bancos mudam taxas com frequência: confira antes de abrir conta. “Vs. hoje” usa a taxa com regras cumpridas.</p>
+<p class="note" data-i="bk_n">Taxas de poupança e de depósito a prazo tiradas das páginas oficiais dos bancos em 9 de dezembro de 2026. Os bancos mudam taxas com frequência: confira antes de abrir conta. “Vs. hoje” usa a taxa com regras cumpridas.</p>
 </div>
 </section>
 
@@ -326,7 +326,7 @@ b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
 mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
 l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_res:'Tax residency',l_yrs:'Time frame',
 k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'Real gain per year (above inflation)',
-cn1:'Figures are after tax on interest. Your marginal rate:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank savings rates as of 9 Dec 2026; term deposit rates are estimates: check before deciding.',
+cn1:'Figures are after tax on interest. Your marginal rate:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
 mes_h:'Month by month in the first year',
 mes_p:'What you deposit, what the bank pays in interest and how the balance grows each month, in the account your money is in today. Interest here is before tax, as it shows on your statement: tax is paid once a year in your tax return.',
 mes_n:'Change the deposits in the calculator above to see the effect here.',
@@ -334,7 +334,7 @@ t_m:'Month',t_d:'Deposit',t_j:'Interest',t_s:'Balance',
 bk_h:'The same money at other banks',bk_p1:'Balance after',
 bk_p2:'in each bank’s main savings account, with your numbers and after tax. Most only pay the high rate if you meet conditions every month, so both cases are shown. All have the same government guarantee up to A$250k.',
 bt1:'Bank and account',bt2:'Meeting conditions',bt3:'Final balance',bt4:'Not meeting them',bt5:'Final balance',bt6:'Vs. today',
-bk_n:'Savings rates taken from each bank’s official page on 9 December 2026. Banks change rates often: check before opening an account. “Vs. today” uses the rate with conditions met.',
+bk_n:'Savings and term deposit rates taken from each bank’s official page on 9 December 2026. Banks change rates often: check before opening an account. “Vs. today” uses the rate with conditions met.',
 cp_h:'The same money in each type of option',
 cp_p:'Estimated balance at the end of your time frame, with your numbers. Highlighted row: where your money is today. Higher returns almost always come with more risk, less access to your money or more rules.',
 ct1:'Option',ct2:'Approx. rate',ct3:'Risk',ct4:'Access to money',ct5:'Final balance',ct6:'Difference',
@@ -356,14 +356,14 @@ const PT={};
 document.querySelectorAll('[data-i]').forEach(e=>PT[e.dataset.i]=e.innerHTML);
 
 const BANKS=[
-{k:'cba',name:'Commonwealth Bank (CommBank)',short:'CommBank',prod:'GoalSaver',base:.10,max:5.5,td:4.4,cond:{pt:'1 depósito ou mais e saldo maior no fim do mês.',en:'1+ deposit and a higher balance at month end.'}},
-{k:'wbc',name:'Westpac',short:'Westpac',prod:'Westpac Life',base:.10,max:5.5,td:4.5,cond:{pt:'1 depósito ou mais, saldo crescendo e nunca abaixo de A$0.',en:'1+ deposit, balance grows and never goes below A$0.'}},
-{k:'nab',name:'NAB',short:'NAB',prod:'Reward Saver',base:.01,max:5.5,td:4.5,cond:{pt:'1 depósito ou mais e nenhum saque no mês.',en:'1+ deposit and no withdrawals in the month.'}},
-{k:'anz',name:'ANZ',short:'ANZ',prod:'ANZ Plus Growth Saver',base:.10,max:5.6,td:4.5,cond:{pt:'Saldo cresce A$100 ou mais no mês.',en:'Balance grows by A$100+ in the month.'},note:{pt:'Antes se chamava ANZ Plus Save.',en:'Formerly called ANZ Plus Save.'}},
-{k:'ing',name:'ING',short:'ING',prod:'Savings Maximiser',base:.01,max:6.0,td:4.6,cond:{pt:'Depositar A$1.000+ de outra conta, 5+ compras no cartão ING e saldo crescendo.',en:'A$1,000+ external deposit, 5+ ING card purchases and a growing balance.'},note:{pt:'Fechada para novos clientes. O bônus vale só até A$100 mil.',en:'Closed to new customers. Bonus applies only up to A$100k.'}},
-{k:'mqg',name:'Macquarie',short:'Macquarie',prod:'Savings Account',base:5.5,max:5.5,td:4.6,cond:{pt:'Sem regras de bônus.',en:'No bonus conditions.'},note:{pt:'A taxa máxima vale até um limite de saldo.',en:'The top rate applies up to a balance cap.'}},
-{k:'ubk',name:'Ubank',short:'Ubank',prod:'Save',base:0,max:5.6,td:4.6,cond:{pt:'Saldo cresce A$1 ou mais no mês.',en:'Balance grows by A$1+ in the month.'},note:{pt:'Novos clientes ganham 6,50% nos primeiros 4 meses. No mês em que a regra não é cumprida, paga 0%.',en:'New customers get 6.50% for the first 4 months. Pays 0% in any month you miss the condition.'}},
-{k:'ben',name:'Bendigo Bank',short:'Bendigo',prod:'Reward Saver',base:.10,max:5.25,td:4.5,cond:{pt:'1 depósito ou mais e saldo crescendo.',en:'1+ deposit and a growing balance.'},note:{pt:'A taxa máxima vale até um limite de saldo.',en:'The top rate applies up to a balance cap.'}},
+{k:'cba',name:'Commonwealth Bank (CommBank)',short:'CommBank',prod:'GoalSaver',base:.10,max:5.5,td:5.3,tdn:{pt:'Oferta especial de 5,40% por tempo limitado.',en:'Limited-time special offer of 5.40%.'},cond:{pt:'1 depósito ou mais e saldo maior no fim do mês.',en:'1+ deposit and a higher balance at month end.'}},
+{k:'wbc',name:'Westpac',short:'Westpac',prod:'Westpac Life',base:.10,max:5.5,td:4.75,tdn:{pt:'5,30% só para quem já é cliente.',en:'5.30% for existing customers only.'},cond:{pt:'1 depósito ou mais, saldo crescendo e nunca abaixo de A$0.',en:'1+ deposit, balance grows and never goes below A$0.'}},
+{k:'nab',name:'NAB',short:'NAB',prod:'Reward Saver',base:.01,max:5.5,td:5.3,cond:{pt:'1 depósito ou mais e nenhum saque no mês.',en:'1+ deposit and no withdrawals in the month.'}},
+{k:'anz',name:'ANZ',short:'ANZ',prod:'ANZ Plus Growth Saver',base:.10,max:5.6,td:5.3,cond:{pt:'Saldo cresce A$100 ou mais no mês.',en:'Balance grows by A$100+ in the month.'},note:{pt:'Antes se chamava ANZ Plus Save.',en:'Formerly called ANZ Plus Save.'}},
+{k:'ing',name:'ING',short:'ING',prod:'Savings Maximiser',base:.01,max:6.0,td:5.3,cond:{pt:'Depositar A$1.000+ de outra conta, 5+ compras no cartão ING e saldo crescendo.',en:'A$1,000+ external deposit, 5+ ING card purchases and a growing balance.'},note:{pt:'Fechada para novos clientes. O bônus vale só até A$100 mil.',en:'Closed to new customers. Bonus applies only up to A$100k.'}},
+{k:'mqg',name:'Macquarie',short:'Macquarie',prod:'Savings Account',base:5.5,max:5.5,td:5.5,cond:{pt:'Sem regras de bônus.',en:'No bonus conditions.'},note:{pt:'A taxa máxima vale até um limite de saldo.',en:'The top rate applies up to a balance cap.'}},
+{k:'ubk',name:'Ubank',short:'Ubank',prod:'Save',base:0,max:5.6,td:null,tdn:{pt:'Não oferece mais depósito a prazo.',en:'No longer offers term deposits.'},cond:{pt:'Saldo cresce A$1 ou mais no mês.',en:'Balance grows by A$1+ in the month.'},note:{pt:'Novos clientes ganham 6,50% nos primeiros 4 meses. No mês em que a regra não é cumprida, paga 0%.',en:'New customers get 6.50% for the first 4 months. Pays 0% in any month you miss the condition.'}},
+{k:'ben',name:'Bendigo Bank',short:'Bendigo',prod:'Reward Saver',base:.10,max:5.25,td:5.3,cond:{pt:'1 depósito ou mais e saldo crescendo.',en:'1+ deposit and a growing balance.'},note:{pt:'A taxa máxima vale até um limite de saldo.',en:'The top rate applies up to a balance cap.'}},
 {k:'dig',name:{pt:'Outro banco digital',en:'Other digital bank'},short:{pt:'Banco digital',en:'Digital bank'},prod:{pt:'conta poupança',en:'savings account'},base:.5,max:5.8,td:4.6,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1},
 {k:'oth',name:{pt:'Meu banco não está na lista',en:'My bank isn’t listed'},short:{pt:'Seu banco',en:'Your bank'},prod:{pt:'conta poupança',en:'savings account'},base:1,max:5,td:4.4,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1}];
 const BK=k=>BANKS.find(b=>b.k===k)||BANKS[0];
@@ -379,7 +379,7 @@ what:{pt:'Conta de poupança que paga uma taxa maior se você cumprir regras tod
 why:{pt:'Rende bem mais que a conta comum com o mesmo risco (garantia do governo) e o dinheiro continua disponível.',en:'Earns far more than an everyday account at the same risk (government guarantee), and your money stays available.'},
 watch:{pt:'Se quebrar a regra num mês, recebe só a taxa básica, geralmente muito menor. Muitas têm limite de saldo para o bônus.',en:'Miss a condition and you get only the base rate that month, usually much lower. Many cap the balance that earns the bonus.'},
 fits:{pt:'Reserva de emergência e objetivos de até 2 a 3 anos.',en:'Emergency funds and goals up to 2–3 years away.'}},
-{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},rate:4.6,risk:1,acc:{pt:'Preso no prazo',en:'Locked for the term'},col:'#0d7680',fcs:true,
+{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},rate:5.3,risk:1,acc:{pt:'Preso no prazo',en:'Locked for the term'},col:'#0d7680',fcs:true,
 what:{pt:'Você deixa o dinheiro parado por um prazo fixo (3 meses a 5 anos) e a taxa fica travada.',en:'You lock money away for a fixed term (3 months to 5 years) at a fixed rate.'},
 why:{pt:'Taxa garantida durante todo o prazo, sem regras mensais. Bom se você acha que os juros vão cair.',en:'The rate is guaranteed for the whole term, with no monthly rules. Useful if you expect rates to fall.'},
 watch:{pt:'Sacar antes costuma exigir aviso de 31 dias e reduz os juros. Na renovação automática a taxa pode ser pior: confira o vencimento.',en:'Early withdrawal usually needs 31 days’ notice and cuts the interest. Auto-renewal may roll you onto a worse rate: watch the maturity date.'},
@@ -452,7 +452,7 @@ function grow(P,m,r,yrs,tax){
  for(let i=1;i<=yrs*12;i++){b=b*(1+mr)+dep(i,m);if(i%12===0)out.push(b)}
  return out;
 }
-function acctRate(b,ak){return ak==='tx'?0.01:ak==='sv'?b.base:ak==='bn'?b.max:b.td}
+function acctRate(b,ak){return ak==='tx'?0.01:ak==='sv'?b.base:ak==='bn'?b.max:(b.td??OPTS[1].rate)}
 function preset(){$('rate').value=acctRate(BK($('bank').value),ACCTS[$('acct').value].k)}
 
 function fillSelects(){
@@ -545,10 +545,11 @@ function calc(){
  document.querySelector('#mtbl tfoot').innerHTML=`<tr><td>${t({pt:'Total no ano',en:'Year total'})}</td><td class="n">${fmt(dy)}</td><td class="n">${fmt2(y1)}</td><td class="n">${fmt(b)}</td></tr>`;
  const bk=BK(v.bank),sn=shortName(v),own=bk.x&&!!v.bname;
  $('bnBox').hidden=!bk.x;
- $('rhint').textContent=t({pt:`${sn} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Taxas de 9/12/2026: confira no app e corrija se for diferente.`,en:`${sn} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Rates as of 9 Dec 2026: check your app and correct it if different.`});
+ if(ACCTS[v.a].k==='td')$('rhint').textContent=bk.td==null&&!bk.x?t({pt:`${sn} não oferece mais depósito a prazo. Usamos a taxa mais comum do mercado (${pct(OPTS[1].rate)}) como referência.`,en:`${sn} no longer offers term deposits. We use the most common market rate (${pct(OPTS[1].rate)}) as a reference.`}):t({pt:`Depósito a prazo de 12 meses no ${bk.x&&!own?'seu banco':sn}: ${pct(bk.td??OPTS[1].rate)}${bk.x?' (estimativa)':''}. ${bk.tdn?t(bk.tdn)+' ':''}Taxas de 9/12/2026: confira e corrija se for diferente.`,en:`12-month term deposit at ${bk.x&&!own?'your bank':sn}: ${pct(bk.td??OPTS[1].rate)}${bk.x?' (estimate)':''}. ${bk.tdn?t(bk.tdn)+' ':''}Rates as of 9 Dec 2026: check and correct it if different.`});
+ else $('rhint').textContent=t({pt:`${sn} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Taxas de 9/12/2026: confira no app e corrija se for diferente.`,en:`${sn} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Rates as of 9 Dec 2026: check your app and correct it if different.`});
  const q=`${bk.x&&!own?'':sn+' '}${t(bk.prod)} interest rate`;
  $('where').textContent=t({pt:`abra o app ${bk.x&&!own?'do banco':sn}, toque na conta e procure “Account details”, “Interest rate” ou “Rates”. Muitos apps mostram a taxa básica e a de bônus separadas. Se não achar, pesquise “${q}” no site do banco.`,en:`open the ${bk.x&&!own?'bank’s':sn} app, tap the account and look for “Account details”, “Interest rate” or “Rates”. Many apps show the base and bonus rates separately. If you can’t find it, search “${q}” on the bank’s website.`});
- document.querySelector('#btbl tbody').innerHTML=BANKS.filter(x=>!x.x).map(x=>({x,hi:grow(v.P,v.m,x.max,v.yrs,tax).at(-1),lo:grow(v.P,v.m,x.base,v.yrs,tax).at(-1)})).sort((a,c)=>c.hi-a.hi).map(({x,hi,lo})=>{const pr=t(x.prod);return`<tr class="${x.k===v.bank?'mine':''}"><td><b>${esc(pr.startsWith(x.short)?pr:x.short+' · '+pr)}</b>${x.k===v.bank?t({pt:' (seu banco)',en:' (your bank)'}):''}<span class="small">${esc(t(x.cond))}</span>${x.note?`<span class="small" style="color:var(--brown)">${esc(t(x.note))}</span>`:''}</td><td class="n">${pct(x.max)}</td><td class="n"><b>${fmt(hi)}</b></td><td class="n">${pct(x.base)}</td><td class="n">${fmt(lo)}</td><td class="n">${ft(hi-end)}</td></tr>`}).join('');
+ document.querySelector('#btbl tbody').innerHTML=BANKS.filter(x=>!x.x).map(x=>({x,hi:grow(v.P,v.m,x.max,v.yrs,tax).at(-1),lo:grow(v.P,v.m,x.base,v.yrs,tax).at(-1)})).sort((a,c)=>c.hi-a.hi).map(({x,hi,lo})=>{const pr=t(x.prod);return`<tr class="${x.k===v.bank?'mine':''}"><td><b>${esc(pr.startsWith(x.short)?pr:x.short+' · '+pr)}</b>${x.k===v.bank?t({pt:' (seu banco)',en:' (your bank)'}):''}<span class="small">${esc(t(x.cond))}</span>${x.note?`<span class="small" style="color:var(--brown)">${esc(t(x.note))}</span>`:''}<span class="small">${t({pt:'Depósito a prazo 12 meses',en:'12-month term deposit'})}: ${x.td==null?t({pt:'não oferece',en:'not offered'}):pct(x.td)}${x.tdn&&x.td!=null?' · '+esc(t(x.tdn)):''}</span></td><td class="n">${pct(x.max)}</td><td class="n"><b>${fmt(hi)}</b></td><td class="n">${pct(x.base)}</td><td class="n">${fmt(lo)}</td><td class="n">${ft(hi-end)}</td></tr>`}).join('');
  const tot=months.reduce((a,c)=>a+c,0);
  $('mSum').textContent=t({pt:`Total por ano: ${fmt(tot)} (média de ${fmt(tot/12)} por mês).`,en:`Yearly total: ${fmt(tot)} (average ${fmt(tot/12)} a month).`});
  $('mWarn').hidden=!months.some(x=>x===0);
