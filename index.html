@@ -106,6 +106,8 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
 .more[open] summary::before{content:'\2212'}
 .msum{font-weight:400;font-size:14px;color:var(--mute)}
 .more[open] .msum{display:none}
+.plain{margin:8px 0;padding-left:1.1em;font-size:15px}
+.plain li{margin-bottom:6px}
 .help{margin-top:10px;background:var(--bg);font-size:15px}
 .help p{font-size:15px}
 .btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--gold);color:var(--ongold);cursor:pointer}
@@ -181,7 +183,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap formwrap">
 <div class="intro">
 <h1 data-i="h1">Quanto o seu dinheiro rende hoje, e para onde ele poderia ir</h1>
-<p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra o rendimento real (depois do imposto e da inflação) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
+<p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra quanto ele rende de verdade (depois do imposto e da alta dos preços) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
 <ol class="how"><li data-i="how1"><b>Coloque seus dados</b>quanto tem guardado, em que banco e quanto pretende guardar por mês.</li><li data-i="how2"><b>Veja os resultados por abas</b>resumo, mês a mês, outros bancos, comparação e ajuda para decidir.</li></ol>
 </div>
 <form class="panel" id="f" novalidate>
@@ -192,7 +194,11 @@ footer{font-size:14px;color:var(--mute)}
 <div id="bnBox" hidden><label for="bname" data-i="l_bname">Nome do seu banco</label><div class="bnRow"><input id="bname" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Suncorp, BOQ, Great Southern Bank..."><button type="button" class="btn" id="bnOk" data-i="b_bnok">Confirmar</button></div><p class="amsg" id="bnMsg" role="status"></p><p class="hint" data-i="bn_hint">Usamos só o nome do banco, sem ligar a você, para saber quais incluir nas próximas versões.</p></div>
 <label for="acct" data-i="l_acct">Tipo de conta onde o dinheiro está</label>
 <select id="acct"></select>
-<label for="rate" data-i="l_rate">Taxa que o banco paga (% ao ano)</label>
+<details class="help"><summary data-i="at_sum">Qual é o meu tipo de conta?</summary>
+<ul class="plain" data-i="at_list"><li><b>Conta corrente:</b> a do seu cartão de débito, usada no dia a dia. Quase não paga juros.</li><li><b>Poupança sem bônus:</b> uma conta separada para guardar dinheiro, mas você não segue as regras do banco (ou não sabe quais são). Paga pouco.</li><li><b>Poupança com bônus:</b> a mesma conta, mas você segue as regras todo mês (por exemplo, depositar algo e não sacar). Paga bem mais.</li><li><b>Depósito a prazo:</b> dinheiro travado por um tempo combinado (por exemplo, 12 meses), com taxa garantida.</li></ul>
+<p data-i="at_p">Na dúvida, abra o app do banco: o nome da conta aparece na tela inicial.</p>
+</details>
+<label for="rate" data-i="l_rate">Quanto o banco paga de juros (% ao ano)</label>
 <input id="rate" type="number" inputmode="decimal" step="any" min="0" max="20">
 <div class="hint" id="rhint"></div>
 <details class="help"><summary data-i="h_sum">Não sabe a taxa? Descubra em 1 minuto</summary>
@@ -204,7 +210,7 @@ footer{font-size:14px;color:var(--mute)}
 <p style="margin-top:12px"><b data-i="h_where">Onde ver a taxa no app:</b> <span id="where"></span></p>
 </details>
 
-<span class="lbl" data-i="l_dep">Depósitos por mês</span>
+<span class="lbl" data-i="l_dep">Quanto você pretende guardar por mês</span>
 <div class="seg" role="group"><button type="button" id="mFix" aria-pressed="true" data-i="b_fix">Mesmo valor todo mês</button><button type="button" id="mVar" aria-pressed="false" data-i="b_var">Valor diferente por mês</button></div>
 <div id="fixBox"><label for="add" data-i="l_add">Valor por mês (A$)</label><input id="add" type="number" inputmode="decimal" min="0" step="any" value="300"></div>
 <div id="varBox" hidden>
@@ -220,10 +226,11 @@ footer{font-size:14px;color:var(--mute)}
 <label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="any" value="70000">
 <label for="incs" data-i="l_incs">Essa renda inclui o super?</label><select id="incs"></select>
 <p class="hint" id="supHint"></p>
-<label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9">
+<label for="inf" data-i="l_inf">Inflação: quanto os preços sobem por ano (%)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9">
 <p class="hint" id="infHint"></p>
 <label for="res" data-i="l_res">Você é residente fiscal na Austrália?</label>
 <select id="res"></select>
+<p class="hint" data-i="res_h">Em geral, quem mora e trabalha na Austrália há mais de 6 meses é residente. Na dúvida, procure “Am I a resident” no <a href="https://www.ato.gov.au" target="_blank" rel="noopener">site da ATO</a> (a Receita australiana).</p>
 <label for="yrs"><span data-i="l_yrs">Simular por</span>: <span id="yv">5</span> <span class="yw"></span></label>
 <input id="yrs" type="range" min="1" max="20" value="5">
 </details>
@@ -243,7 +250,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="big">
 <div><span data-i="k1">Rende por mês hoje (antes do imposto)</span><b id="kMonth"></b></div>
 <div><span data-i="k2">Juros no 1º ano, já com imposto</span><b id="kYear"></b></div>
-<div id="kRealBox"><span data-i="k3">Quanto você ganha acima da inflação, por ano</span><b id="kReal"></b></div>
+<div id="kRealBox"><span id="k3l"></span><b id="kReal"></b></div>
 </div>
 <p id="sentence" style="max-width:none"></p>
 <div class="fig"><svg id="chart" role="img"></svg></div>
@@ -364,17 +371,17 @@ let lang='pt';
 const t=o=>o==null?'':typeof o==='string'?o:(o[lang]??o.pt);
 const EN={
 h1:'What your money earns today, and where else it could go',
-lead:'Enter how much you have saved and where it is. The calculator shows your real return (after tax and inflation) and compares it with other banks and the main options in Australia. It does not choose for you: it explains each path so you can decide with confidence.',
+lead:'Enter how much you have saved and where it is. The calculator shows what it really earns (after tax and rising prices) and compares it with other banks and the main options in Australia. It does not choose for you: it explains each path so you can decide with confidence.',
 n1:'Calculator',n2:'Month by month',n3:'Other banks',n4:'Compare options',n5:'Help me decide',n6:'The basics',n7:'Glossary',
-l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_bname:'Name of your bank',b_bnok:'Confirm',bn_hint:'We only use the bank’s name, not linked to you, to decide which banks to add next.',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
+l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_bname:'Name of your bank',b_bnok:'Confirm',bn_hint:'We only use the bank’s name, not linked to you, to decide which banks to add next.',l_acct:'Type of account the money is in',l_rate:'Interest the bank pays (% a year)',
 h_sum:'Don’t know your rate? Find it in 1 minute',
 h_p:'Open the transaction list for this account and look for an entry called <b>“Credit interest”</b>, “Interest” or “Bonus interest”. It appears once a month, usually on the last day. If there are two, add them up and type the total here:',
 l_ci:'Interest received last month (A$)',b_ci:'Use this rate',h_where:'Where to find the rate in the app:',
-l_dep:'Monthly deposits',b_fix:'Same amount every month',b_var:'Different amount each month',l_add:'Amount per month (A$)',
+l_dep:'How much you plan to save each month',b_fix:'Same amount every month',b_var:'Different amount each month',l_add:'Amount per month (A$)',
 varhint:'Type how much you plan to save in each month of the year. The same pattern repeats in later years. Example filled in: more in July (tax refund), less in December and January.',
 b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
 mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
-l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_incs:'Does this income include super?',more_s:'More options',more_h:'Already filled in with common values. Adjust them for a more accurate result.',l_res:'Are you an Australian resident for tax?',l_yrs:'Simulate for',
+l_inc:'Annual income (A$)',l_inf:'Inflation: how much prices rise per year (%)',l_incs:'Does this income include super?',at_sum:'What type of account do I have?',at_list:'<li><b>Everyday account:</b> the one linked to your debit card, used day to day. Pays almost no interest.</li><li><b>Savings, no bonus:</b> a separate account for saving, but you don’t follow the bank’s rules (or don’t know them). Pays little.</li><li><b>Savings, with bonus:</b> the same account, but you follow the rules every month (for example, deposit something and don’t withdraw). Pays much more.</li><li><b>Term deposit:</b> money locked away for an agreed time (for example, 12 months) at a guaranteed rate.</li>',at_p:'Not sure? Open your bank’s app: the account name shows on the home screen.',res_h:'Usually, people who have lived and worked in Australia for more than 6 months are residents. Not sure? Search “Am I a resident” on the <a href="https://www.ato.gov.au" target="_blank" rel="noopener">ATO website</a> (the Australian Taxation Office).',more_s:'More options',more_h:'Already filled in with common values. Adjust them for a more accurate result.',l_res:'Are you an Australian resident for tax?',l_yrs:'Simulate for',
 k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'What you gain above inflation, per year',
 cn1:'Figures are after tax on interest. Your tax on interest:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
 mes_h:'Month by month in the first year',
@@ -437,15 +444,15 @@ what:{pt:'Você deixa o dinheiro parado por um prazo fixo (3 meses a 5 anos) e a
 why:{pt:'Taxa garantida durante todo o prazo, sem regras mensais. Bom se você acha que os juros vão cair.',en:'The rate is guaranteed for the whole term, with no monthly rules. Useful if you expect rates to fall.'},
 watch:{pt:'Sacar antes costuma exigir aviso de 31 dias e reduz os juros. Na renovação automática a taxa pode ser pior: confira o vencimento.',en:'Early withdrawal usually needs 31 days’ notice and cuts the interest. Auto-renewal may roll you onto a worse rate: watch the maturity date.'},
 fits:{pt:'Dinheiro que você sabe que não vai usar até uma data definida.',en:'Money you know you won’t need until a set date.'}},
-{k:'etf',name:{pt:'ETF diversificado (ações)',en:'Diversified ETF (shares)'},rate:7.5,risk:3,acc:{pt:'Em 2 a 3 dias úteis',en:'2–3 business days'},col:'var(--c-etf)',fcs:false,
-what:{pt:'Fundo negociado na bolsa (ASX) que compra centenas ou milhares de empresas de uma vez, australianas ou do mundo todo.',en:'A fund traded on the stock exchange (ASX) that holds hundreds or thousands of companies at once, Australian or global.'},
+{k:'etf',name:{pt:'ETF (ações de muitas empresas)',en:'ETF (shares in many companies)'},rate:7.5,risk:3,acc:{pt:'Em 2 a 3 dias úteis',en:'2–3 business days'},col:'var(--c-etf)',fcs:false,
+what:{pt:'Uma “cesta” com ações de centenas de empresas, comprada de uma vez na bolsa australiana (ASX). Quando as empresas crescem, o valor sobe; nas crises, cai.',en:'A “basket” of shares in hundreds of companies, bought in one go on the Australian stock exchange (ASX). When companies grow, the value goes up; in a crisis, it falls.'},
 why:{pt:'Historicamente rendeu mais que depósitos no longo prazo, com taxas de administração baixas (em geral 0,04% a 0,3% ao ano).',en:'Has historically beaten deposits over the long run, with low management fees (usually 0.04% to 0.3% a year).'},
-watch:{pt:'O valor sobe e desce todo dia e pode cair 20% a 40% num ano ruim. Sem garantia do governo. Ganhos com venda pagam imposto (CGT).',en:'The value moves daily and can fall 20% to 40% in a bad year. No government guarantee. Gains on sale are taxed (CGT).'},
+watch:{pt:'O valor muda todo dia e pode cair 20% a 40% num ano ruim. Não tem garantia do governo. Quando você vende com lucro, paga imposto sobre esse lucro (o CGT).',en:'The value changes every day and can fall 20% to 40% in a bad year. No government guarantee. When you sell at a profit, you pay tax on that profit (CGT).'},
 fits:{pt:'Objetivos de 7 anos ou mais, para quem aguenta ver o saldo cair sem vender no pânico.',en:'Goals 7+ years away, for people who can watch the balance fall without panic-selling.'}},
-{k:'sup',name:{pt:'Contribuição extra para super',en:'Extra super contributions'},rate:7.0,risk:2,acc:{pt:'Só na aposentadoria',en:'Only at retirement'},col:'var(--c-sup)',fcs:false,
-what:{pt:'A aposentadoria obrigatória australiana. Você pode colocar dinheiro extra além do que o empregador deposita.',en:'Australia’s compulsory retirement savings. You can add money on top of what your employer pays.'},
+{k:'sup',name:{pt:'Colocar mais no super',en:'Putting more into super'},rate:7.0,risk:2,acc:{pt:'Só na aposentadoria',en:'Only at retirement'},col:'var(--c-sup)',fcs:false,
+what:{pt:'O super é a sua aposentadoria: o empregador deposita 12% do seu salário numa conta que fica investida até você se aposentar. Você pode colocar dinheiro extra nela.',en:'Super is your retirement savings: your employer pays 12% of your salary into an account that stays invested until you retire. You can add extra money to it.'},
 why:{pt:'Contribuições antes do imposto pagam só 15%, menos do que a maioria das pessoas paga de imposto sobre o salário. Os ganhos dentro do super também pagam menos imposto.',en:'Before-tax contributions are taxed at only 15%, less than most people pay on their salary. Earnings inside super are also taxed less.'},
-watch:{pt:'O dinheiro fica preso até a idade de preservação (60 anos). Há limites anuais de contribuição. Quem vai sair da Austrália tem regras próprias (DASP).',en:'The money is locked until preservation age (60). There are annual contribution caps. People leaving Australia have special rules (DASP).'},
+watch:{pt:'O dinheiro fica preso até você ter 60 anos ou mais. Há um limite de quanto dá para colocar por ano. Se você for embora da Austrália de vez, só consegue tirar o dinheiro pagando de 35% a 65% de imposto.',en:'The money is locked until you are 60 or older. There is a yearly limit on how much you can add. If you leave Australia for good, you can only take it out by paying 35% to 65% tax.'},
 fits:{pt:'Quem já tem reserva e pensa no longo prazo. A simulação é simplificada.',en:'People with an emergency fund already, thinking long term. The simulation is simplified.'}}];
 const OFFSET={name:{pt:'Offset account (se tiver financiamento de casa)',en:'Offset account (if you have a home loan)'},what:{pt:'Conta ligada ao financiamento: cada dólar nela reduz os juros que você paga.',en:'An account linked to your home loan: every dollar in it reduces the interest you pay.'},why:{pt:'“Rende” a taxa do financiamento (muitas vezes acima de 6%) sem imposto, e o dinheiro continua disponível.',en:'“Earns” your loan rate (often above 6%) tax-free, and the money stays available.'},watch:{pt:'Só existe para quem tem financiamento, e algumas cobram tarifa anual.',en:'Only for people with a home loan, and some charge an annual fee.'}};
 const RISK={pt:['','Baixo','Médio','Alto'],en:['','Low','Medium','High']};
@@ -456,6 +463,12 @@ const BASICS=[
 [{pt:'Imposto sobre juros',en:'Tax on interest'},{pt:'Juros entram na sua renda e pagam imposto na mesma faixa do seu salário. Informe seu <b>TFN</b> ao banco: sem ele, o banco retém 47% dos juros.',en:'Interest is added to your income and taxed at the same rate as your salary. Give your bank your <b>TFN</b>: without it, the bank withholds 47% of the interest.'}],
 [{pt:'Risco e prazo andam juntos',en:'Risk and time go together'},{pt:'Dinheiro que você vai usar em menos de 3 anos não deveria estar em algo que pode cair 30% num ano ruim. Dinheiro para daqui a 10 anos ou mais aguenta melhor as oscilações.',en:'Money you need within 3 years shouldn’t sit in something that can drop 30% in a bad year. Money for 10+ years from now can ride out the swings better.'}]];
 const GL=[
+[{pt:'Juros',en:'Interest'},{pt:'O dinheiro que o banco te paga por deixar seu dinheiro com ele. Uma taxa de 5% ao ano significa que A$ 1.000 rendem uns A$ 50 em um ano.',en:'The money the bank pays you for keeping your money with it. A rate of 5% a year means A$1,000 earns about A$50 in a year.'}],
+[{pt:'Inflação',en:'Inflation'},{pt:'Quanto os preços sobem por ano. Se a inflação é 4%, o que custava A$ 100 passa a custar A$ 104.',en:'How much prices rise each year. If inflation is 4%, what cost A$100 now costs A$104.'}],
+[{pt:'Poder de compra',en:'Buying power'},{pt:'O que o seu dinheiro consegue comprar. Se os juros forem menores que a inflação, o saldo cresce, mas compra menos coisas.',en:'What your money can actually buy. If interest is lower than inflation, the balance grows but buys less.'}],
+[{pt:'Taxa básica e taxa com bônus',en:'Base rate and bonus rate'},{pt:'A taxa básica é o que o banco paga sempre. A taxa com bônus é bem maior, mas só vale nos meses em que você segue as regras do banco.',en:'The base rate is what the bank always pays. The bonus rate is much higher, but only in months when you follow the bank’s rules.'}],
+[{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},{pt:'Você deixa o dinheiro travado por um tempo combinado (por exemplo, 12 meses) e, em troca, a taxa fica garantida.',en:'You lock your money away for an agreed time (for example, 12 months) and in return the rate is guaranteed.'}],
+[{pt:'Residente fiscal',en:'Tax resident'},{pt:'Quem a Receita australiana (ATO) trata como morador para pagar imposto. Em geral, quem mora e trabalha aqui há mais de 6 meses.',en:'Someone the Australian Taxation Office (ATO) treats as living here for tax. Usually, people who have lived and worked here for more than 6 months.'}],
 ['ADI',{pt:'Instituição autorizada a receber depósitos (bancos, cooperativas). Só elas têm a garantia FCS.',en:'Authorised deposit-taking institution (banks, credit unions). Only these have the FCS guarantee.'}],
 ['ASX',{pt:'A bolsa de valores australiana, onde ETFs e ações são comprados e vendidos.',en:'The Australian stock exchange, where ETFs and shares are bought and sold.'}],
 ['Cash rate',{pt:'Taxa básica de juros definida pelo Reserve Bank of Australia (RBA). Quando sobe, as contas de poupança costumam pagar mais.',en:'The official interest rate set by the Reserve Bank of Australia (RBA). When it rises, savings accounts usually pay more.'}],
@@ -478,11 +491,11 @@ const ADV={
 debt:[{pt:'Quite primeiro as dívidas caras',en:'Pay off expensive debt first'},{pt:'Cartão e empréstimo pessoal cobram 12% a 22% ao ano. Quitar é o retorno garantido mais alto que existe.',en:'Credit cards and personal loans charge 12% to 22% a year. Paying them off is the highest guaranteed return there is.'}],
 em:[{pt:'Monte a reserva de emergência',en:'Build your emergency fund'},{pt:'Numa poupança com bônus ou conta de acesso imediato, coberta pela garantia do governo. Só depois pense em investir o resto.',en:'In a bonus savings or instant-access account covered by the government guarantee. Only then think about investing the rest.'}],
 w0:[{pt:'Prazo curto: fique no seguro',en:'Short time frame: stay safe'},{pt:'Poupança com bônus ou depósito a prazo que vença antes de você precisar. Evite ações: uma queda pode coincidir com a hora de sacar.',en:'A bonus savings account or a term deposit that matures before you need the money. Avoid shares: a fall could hit just when you need to withdraw.'}],
-w1:[{pt:'Prazo médio: depósito a prazo ou mistura',en:'Medium time frame: term deposits or a mix'},{pt:'Depósitos a prazo escalonados (vencendo em datas diferentes) dão taxa travada. Uma parte pequena em ETF só se você aceitar oscilação.',en:'Laddered term deposits (maturing on different dates) lock in rates. A small slice in an ETF only if you accept the swings.'}],
+w1:[{pt:'Prazo médio: depósito a prazo ou uma mistura',en:'Medium time frame: term deposits or a mix'},{pt:'Uma ideia é dividir o dinheiro em depósitos a prazo que vencem em datas diferentes: a taxa fica garantida e sempre tem uma parte sendo liberada. Coloque em ações (ETF) só uma parte pequena, e só se você aceitar ver o valor subir e descer.',en:'One idea is to split the money into term deposits that mature on different dates: the rate is locked in and some money is always coming free. Put only a small part in shares (ETF), and only if you accept seeing the value go up and down.'}],
 w2low:[{pt:'Prazo longo, mas pouca tolerância a queda',en:'Long time frame, low tolerance for falls'},{pt:'Vender na baixa transforma perda temporária em perda real. Se escolher ETF, comece com uma parte pequena ou fique em depósitos até se sentir confortável.',en:'Selling in a downturn turns a temporary loss into a real one. If you choose an ETF, start small, or stay in deposits until you feel comfortable.'}],
-w2:[{pt:'Prazo longo: ETFs diversificados fazem sentido estudar',en:'Long time frame: diversified ETFs are worth learning about'},{pt:'Um ETF amplo de baixa taxa, com aportes mensais, é como muita gente começa. Leia o PDS do fundo e compare corretoras.',en:'A broad, low-fee ETF with monthly contributions is how many people start. Read the fund’s PDS and compare brokers.'}],
+w2:[{pt:'Prazo longo: vale a pena conhecer os ETFs',en:'Long time frame: ETFs are worth learning about'},{pt:'Muita gente começa com um ETF amplo (com centenas de empresas) e de taxa baixa, colocando um pouco todo mês. Antes de comprar, leia o documento oficial do fundo (chamado PDS) e compare as plataformas onde se compra (as corretoras).',en:'Many people start with a broad, low-fee ETF (holding hundreds of companies), adding a little every month. Before buying, read the fund’s official document (called the PDS) and compare the platforms you buy through (brokers).'}],
 sup:[{pt:'Considere o super',en:'Consider super'},{pt:'Contribuições extras antes do imposto pagam 15%. Bom para longo prazo, mas o dinheiro fica preso até os 60 anos.',en:'Extra before-tax contributions are taxed at 15%. Good for the long term, but the money is locked until 60.'}],
-supno:[{pt:'Cuidado com o super se for embora',en:'Be careful with super if you may leave'},{pt:'Ao sair do país, o resgate (DASP) tem imposto de 35% a 65%. Investimentos fora do super tendem a ser mais flexíveis para você.',en:'When you leave, claiming super (DASP) is taxed at 35% to 65%. Investments outside super are likely more flexible for you.'}],
+supno:[{pt:'Cuidado com o super se for embora',en:'Be careful with super if you may leave'},{pt:'Se você sair da Austrália de vez, só consegue tirar o dinheiro do super pagando de 35% a 65% de imposto. Para você, guardar fora do super tende a ser mais flexível.',en:'If you leave Australia for good, you can only take your super out by paying 35% to 65% tax. For you, saving outside super is likely more flexible.'}],
 end:[{pt:'Confirme as taxas e leia as regras',en:'Check rates and read the conditions'},{pt:'Use a calculadora acima com a taxa real do seu banco e compare em sites como Moneysmart antes de mover o dinheiro.',en:'Use the calculator above with your bank’s real rate and compare on sites like Moneysmart before moving money.'}]};
 const ans={em:0,debt:0,when:1,drop:1,stay:0};
 const EXM=[150,300,300,300,300,300,1000,300,300,300,300,100];
@@ -597,7 +610,7 @@ function calc(){
  if(view==='res')sumText();
  infHintRender(v);
  $('moreSum').textContent=`${t({pt:'renda',en:'income'})} ${fmt(v.inc)} \u00b7 ${v.res==='nr'?t({pt:'não residente',en:'non-resident'}):t({pt:'residente',en:'resident'})} \u00b7 ${t({pt:'inflação',en:'inflation'})} ${pct(v.inf)} \u00b7 ${v.yrs} ${v.yrs===1?t({pt:'ano',en:'year'}):t({pt:'anos',en:'years'})}`;
- {const tx=taxable(v),sup=tx*SG;$('supHint').textContent=v.inc>0?(v.incs==='in'?t({pt:`Salário tributável: cerca de ${fmt(tx)} por ano. Os outros ${fmt(sup)} (12%) vão para o seu super.`,en:`Taxable salary: about ${fmt(tx)} a year. The other ${fmt(sup)} (12%) goes into your super.`}):t({pt:`Além disso, seu empregador deposita cerca de ${fmt(sup)} por ano (12%) no seu super. Não sabe? Veja no contrato ou no holerite (payslip).`,en:`On top of this, your employer pays about ${fmt(sup)} a year (12%) into your super. Not sure? Check your contract or payslip.`})):''}
+ {const tx=taxable(v),sup=tx*SG;$('supHint').textContent=t({pt:'O super é a aposentadoria que o empregador deposita para você. ',en:'Super is the retirement savings your employer pays for you. '})+(v.inc>0?(v.incs==='in'?t({pt:`Salário tributável: cerca de ${fmt(tx)} por ano. Os outros ${fmt(sup)} (12%) vão para o seu super.`,en:`Taxable salary: about ${fmt(tx)} a year. The other ${fmt(sup)} (12%) goes into your super.`}):t({pt:`Além disso, seu empregador deposita cerca de ${fmt(sup)} por ano (12%) no seu super. Não sabe? Veja no contrato ou no holerite (payslip).`,en:`On top of this, your employer pays about ${fmt(sup)} a year (12%) into your super. Not sure? Check your contract or payslip.`})):'')}
  $('yv').textContent=v.yrs;
  document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
  document.querySelectorAll('.yy').forEach(e=>e.textContent=v.yrs);
@@ -608,15 +621,16 @@ function calc(){
  for(let i=1;i<=12;i++){const it=b*v.r/100/12,d=dep(i,v.m);b+=it+d;y1+=it;dy+=d;rows.push([(CM+i)%12,d,it,b])}
  $('kMonth').textContent=fmt(v.P*v.r/100/12);
  $('kYear').textContent=fmt(y1*(1-tax));
- const real=(1+net/100)/(1+v.inf/100)-1;
- $('kReal').textContent=(real>=0?'+':'')+pct(real*100);
- $('kRealBox').className=real<0?'neg':'';
+ const endC=list[0].pts.at(-1),putIn=v.P+[...Array(v.yrs*12)].reduce((a,_,i)=>a+dep(i+1,v.m),0),todayVal=endC/((1+v.inf/100)**v.yrs),gain=todayVal-putIn;
+ $('k3l').textContent=t({pt:`Ganho de verdade em ${v.yrs} ${v.yrs===1?'ano':'anos'}, já descontando a alta dos preços`,en:`Real gain over ${v.yrs} ${v.yrs===1?'year':'years'}, after rising prices`});
+ $('kReal').textContent=(gain>=0?'+':'−')+fmt(Math.abs(gain));
+ $('kRealBox').className=gain<0?'neg':'';
  $('taxv').textContent=pct(tax*100);
  const end=list[0].pts.at(-1),best=list.slice(1).filter(s=>s.risk===1).sort((a,c)=>c.pts.at(-1)-a.pts.at(-1))[0];
- let s=real<0
-  ?t({pt:`A ${pct(v.r)} ao ano, seu dinheiro cresce no extrato, mas <b>perde para a inflação</b>: em ${v.yrs} ${v.yrs===1?'ano':'anos'} ele compra menos do que hoje.`,en:`At ${pct(v.r)} a year, your balance grows on paper but <b>loses to inflation</b>: in ${v.yrs} ${v.yrs===1?'year':'years'} it will buy less than today.`})
-  :t({pt:`A ${pct(v.r)} ao ano, seu dinheiro <b>ganha da inflação</b>: veja abaixo se outra opção faria isso melhor.`,en:`At ${pct(v.r)} a year, your money <b>beats inflation</b>: see below whether another option would do it better.`});
- if(best&&best.pts.at(-1)>end)s+=t({pt:` Com o mesmo risco baixo, <b>${esc(best.name.toLowerCase())}</b> chegaria a ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} a mais.`,en:` At the same low risk, a <b>${esc(best.name.toLowerCase())}</b> would reach ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} more.`});
+ const yw=v.yrs===1?t({pt:'1 ano',en:'1 year'}):v.yrs+t({pt:' anos',en:' years'});
+ let s=t({pt:`Você vai colocar <b>${fmt(putIn)}</b> no total (o que já tem + o que vai guardar). Em ${yw}, o extrato vai mostrar <b>${fmt(endC)}</b>. Mas os preços também sobem: esse dinheiro vai comprar o mesmo que <b>${fmt(todayVal)}</b> compram hoje. `,en:`You will put in <b>${fmt(putIn)}</b> in total (what you have now + what you save). In ${yw}, your statement will show <b>${fmt(endC)}</b>. But prices rise too: that money will buy what <b>${fmt(todayVal)}</b> buys today. `})
+  +(gain<0?t({pt:'Ou seja, <b>seu dinheiro perde valor</b> nessa conta.',en:'In other words, <b>your money loses value</b> in this account.'}):t({pt:'Ou seja, <b>seu dinheiro cresce de verdade</b>, mais do que os preços.',en:'In other words, <b>your money really grows</b>, faster than prices.'}));
+ if(best&&best.pts.at(-1)>end)s+=t({pt:` Numa <b>${esc(best.name.toLowerCase())}</b>, também sem risco, o extrato mostraria ${fmt(best.pts.at(-1))}: <b>${fmt(best.pts.at(-1)-end)} a mais</b>.`,en:` In a <b>${esc(best.name.toLowerCase())}</b>, also low risk, your statement would show ${fmt(best.pts.at(-1))}: <b>${fmt(best.pts.at(-1)-end)} more</b>.`});
  $('sentence').innerHTML=s;
  lastDraw=()=>draw(list.filter(x=>x.k==='cur'||!hid.includes(x.k)),v);lastDraw();
  $('legend').innerHTML=list.map(x=>x.k==='cur'?`<span class="lg on"><i style="background:${x.col}"></i>${esc(x.name)}</span>`:`<button type="button" class="lg" data-k="${x.k}" aria-pressed="${!hid.includes(x.k)}"><i style="background:${x.col}"></i>${esc(x.name)}</button>`).join('')+`<span class="lgh">${t({pt:'Toque para mostrar ou esconder no gráfico.',en:'Tap to show or hide on the chart.'})}</span>`;
@@ -628,7 +642,7 @@ function calc(){
  const bk=BK(v.bank),sn=shortName(v),own=bk.x&&!!v.bname;
  $('bnBox').hidden=!bk.x;
  if(ACCTS[v.a].k==='td')$('rhint').textContent=bk.td==null&&!bk.x?t({pt:`${sn} não oferece mais depósito a prazo. Usamos a taxa mais comum do mercado (${pct(OPTS[1].rate)}) como referência.`,en:`${sn} no longer offers term deposits. We use the most common market rate (${pct(OPTS[1].rate)}) as a reference.`}):t({pt:`Depósito a prazo de 12 meses no ${bk.x&&!own?'seu banco':sn}: ${pct(bk.td??OPTS[1].rate)}${bk.x?' (estimativa)':''}. ${bk.tdn?t(bk.tdn)+' ':''}Taxas de 9/12/2026: confira e corrija se for diferente.`,en:`12-month term deposit at ${bk.x&&!own?'your bank':sn}: ${pct(bk.td??OPTS[1].rate)}${bk.x?' (estimate)':''}. ${bk.tdn?t(bk.tdn)+' ':''}Rates as of 9 Dec 2026: check and correct it if different.`});
- else $('rhint').textContent=t({pt:`${sn} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Taxas de 9/12/2026: confira no app e corrija se for diferente.`,en:`${sn} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) ${bk.note?t(bk.note)+' ':''}Rates as of 9 Dec 2026: check your app and correct it if different.`});
+ else $('rhint').textContent=bk.base===bk.max&&!bk.x?t({pt:`${t(bk.prod)} do ${sn}: ${pct(bk.max)} ao ano, sem regras para seguir. ${bk.note?t(bk.note)+' ':''}Taxas de 9/12/2026: confira no app do banco e corrija aqui se for diferente.`,en:`${sn} ${t(bk.prod)}: ${pct(bk.max)} a year, no rules to follow. ${bk.note?t(bk.note)+' ':''}Rates as of 9 Dec 2026: check your bank’s app and correct it here if different.`}):t({pt:`${t(bk.prod)} do ${sn}: paga ${pct(bk.max)} ao ano nos meses em que você segue as regras (${t(bk.cond).replace(/\.$/,'').toLowerCase()}). Se não seguir, paga só ${pct(bk.base)}. ${bk.note?t(bk.note)+' ':''}${bk.x?'São valores aproximados. ':''}Taxas de 9/12/2026: confira no app do banco e corrija aqui se for diferente.`,en:`${sn} ${t(bk.prod)}: pays ${pct(bk.max)} a year in months when you follow the rules (${t(bk.cond).replace(/\.$/,'').toLowerCase()}). If you don’t, it pays only ${pct(bk.base)}. ${bk.note?t(bk.note)+' ':''}${bk.x?'These are rough figures. ':''}Rates as of 9 Dec 2026: check your bank’s app and correct it here if different.`});
  const q=`${bk.x&&!own?'':sn+' '}${t(bk.prod)} interest rate`;
  $('where').textContent=t({pt:`abra o app ${bk.x&&!own?'do banco':sn}, toque na conta e procure “Account details”, “Interest rate” ou “Rates”. Muitos apps mostram a taxa básica e a de bônus separadas. Se não achar, pesquise “${q}” no site do banco.`,en:`open the ${bk.x&&!own?'bank’s':sn} app, tap the account and look for “Account details”, “Interest rate” or “Rates”. Many apps show the base and bonus rates separately. If you can’t find it, search “${q}” on the bank’s website.`});
  document.querySelector('#btbl tbody').innerHTML=BANKS.filter(x=>!x.x).map(x=>({x,hi:grow(v.P,v.m,x.max,v.yrs,tax).at(-1),lo:grow(v.P,v.m,x.base,v.yrs,tax).at(-1)})).sort((a,c)=>c.hi-a.hi).map(({x,hi,lo})=>{const pr=t(x.prod);return`<tr class="${x.k===v.bank?'mine':''}"><td><b>${esc(pr.startsWith(x.short)?pr:x.short+' · '+pr)}</b>${x.k===v.bank?t({pt:' (seu banco)',en:' (your bank)'}):''}<span class="small">${esc(t(x.cond))}</span>${x.note?`<span class="small" style="color:var(--brown)">${esc(t(x.note))}</span>`:''}<span class="small">${t({pt:'Depósito a prazo 12 meses',en:'12-month term deposit'})}: ${x.td==null?t({pt:'não oferece',en:'not offered'}):pct(x.td)}${x.tdn&&x.td!=null?' · '+esc(t(x.tdn)):''}</span></td><td class="n">${pct(x.max)}</td><td class="n"><b>${fmt(hi)}</b></td><td class="n">${pct(x.base)}</td><td class="n">${fmt(lo)}</td><td class="n">${ft(hi-end)}</td></tr>`}).join('');
