@@ -66,6 +66,11 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mag)}
 svg text{font:13px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lg{font:inherit;font-size:14px;display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+span.lg{border-color:transparent;padding-left:0;cursor:default}
+button.lg[aria-pressed=false]{color:var(--mute);border-style:dashed}
+button.lg[aria-pressed=false] i{opacity:.25}
+.lgh{font-size:13px;color:var(--mute);align-self:center}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -203,10 +208,10 @@ footer{font-size:14px;color:var(--mute)}
 <p class="wtxt" id="mWarn" hidden data-i="mwarn">Há meses sem depósito. Contas com bônus que exigem depósito mensal podem pagar só a taxa básica nesses meses.</p>
 </div>
 
-<div class="row2">
-<div><label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="any" value="70000"></div>
-<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9"></div>
-</div>
+<label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="any" value="70000">
+<label for="incs" data-i="l_incs">Essa renda inclui o super?</label><select id="incs"></select>
+<p class="hint" id="supHint"></p>
+<label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9">
 <p class="hint" id="infHint"></p>
 <label for="res" data-i="l_res">Situação fiscal</label>
 <select id="res"></select>
@@ -359,7 +364,7 @@ l_dep:'Monthly deposits',b_fix:'Same amount every month',b_var:'Different amount
 varhint:'Type how much you plan to save in each month of the year. The same pattern repeats in later years. Example filled in: more in July (tax refund), less in December and January.',
 b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
 mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
-l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_res:'Tax residency',l_yrs:'Time frame',
+l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_incs:'Does this income include super?',l_res:'Tax residency',l_yrs:'Time frame',
 k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'Real gain per year (above inflation)',
 cn1:'Figures are after tax on interest. Your marginal rate:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
 mes_h:'Month by month in the first year',
@@ -480,6 +485,9 @@ const mname=i=>new Date(2026,i,1).toLocaleString(lang==='en'?'en-AU':'pt-BR',{mo
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CM=new Date().getMonth();
 function dep(i,m){return varMode?months[(CM+i)%12]:m}
+let hid=[];
+const SG=0.12; /* employer super guarantee rate from 1 July 2025 */
+function taxable(v){return v.incs==='in'?v.inc/(1+SG):v.inc}
 function marg(inc,res){
  if(res==='nr')return .10;
  const x=inc<=18200?0:inc<=45000?.15:inc<=135000?.30:inc<=190000?.37:.45;
@@ -518,6 +526,9 @@ function fillSelects(){
  $('bank').value=bv;$('acct').value=av;fillAcct();
  $('res').innerHTML=`<option value="r">${t({pt:'Residente fiscal na Austrália',en:'Australian resident for tax'})}</option><option value="nr">${t({pt:'Não residente fiscal (ex.: alguns vistos temporários)',en:'Non-resident for tax (e.g. some temporary visas)'})}</option>`;
  $('bank').value=bv;$('acct').value=av;$('res').value=rv;
+ const sv=$('incs').value||'ex';
+ $('incs').innerHTML=`<option value="ex">${t({pt:'Não: o super é pago à parte ("+ super")',en:'No: super is paid on top ("+ super")'})}</option><option value="in">${t({pt:'Sim: o valor já inclui o super ("pacote")',en:'Yes: the amount includes super ("package")'})}</option>`;
+ $('incs').value=sv;
 }
 function renderMonths(){
  const order=[...Array(12)].map((_,j)=>(CM+1+j)%12);
@@ -555,10 +566,10 @@ function quiz(){
 }
 function vals(){
  const n=id=>Math.max(0,parseFloat($(id).value)||0);
- return{P:n('amt'),r:n('rate'),m:n('add'),inc:n('inc'),res:$('res').value,yrs:parseInt($('yrs').value),inf:parseFloat($('inf').value)||0,a:parseInt($('acct').value),bank:$('bank').value,bname:$('bname').value.trim().slice(0,60)};
+ return{P:n('amt'),r:n('rate'),m:n('add'),inc:n('inc'),res:$('res').value,yrs:parseInt($('yrs').value),inf:parseFloat($('inf').value)||0,a:parseInt($('acct').value),bank:$('bank').value,incs:$('incs').value||'ex',bname:$('bname').value.trim().slice(0,60)};
 }
 function series(v){
- const tax=marg(v.inc,v.res),cur=ACCTS[v.a];
+ const tax=marg(taxable(v),v.res),cur=ACCTS[v.a];
  const list=[{k:'cur',name:t({pt:'Hoje: ',en:'Today: '})+shortName(v),rate:v.r,col:'var(--ink)',tax}];
  OPTS.forEach(o=>{
   if(o.k===cur.k)return;
@@ -569,12 +580,13 @@ function series(v){
  return{list,tax};
 }
 function save(v){
- try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months,view,tab,infTouched}))}catch(e){}
+ try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,incs:v.incs,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months,view,tab,infTouched,hid}))}catch(e){}
 }
 function calc(){
  const v=vals();save(v);
  if(view==='res')sumText();
  infHintRender(v);
+ {const tx=taxable(v),sup=tx*SG;$('supHint').textContent=v.inc>0?(v.incs==='in'?t({pt:`Salário tributável: cerca de ${fmt(tx)} por ano. Os outros ${fmt(sup)} (12%) vão para o seu super.`,en:`Taxable salary: about ${fmt(tx)} a year. The other ${fmt(sup)} (12%) goes into your super.`}):t({pt:`Além disso, seu empregador deposita cerca de ${fmt(sup)} por ano (12%) no seu super. Não sabe? Veja no contrato ou no holerite (payslip).`,en:`On top of this, your employer pays about ${fmt(sup)} a year (12%) into your super. Not sure? Check your contract or payslip.`})):''}
  $('yv').textContent=v.yrs;
  document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
  document.querySelectorAll('.yy').forEach(e=>e.textContent=v.yrs);
@@ -595,8 +607,8 @@ function calc(){
   :t({pt:`A ${pct(v.r)} ao ano, seu dinheiro <b>ganha da inflação</b>: veja abaixo se outra opção faria isso melhor.`,en:`At ${pct(v.r)} a year, your money <b>beats inflation</b>: see below whether another option would do it better.`});
  if(best&&best.pts.at(-1)>end)s+=t({pt:` Com o mesmo risco baixo, <b>${esc(best.name.toLowerCase())}</b> chegaria a ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} a mais.`,en:` At the same low risk, a <b>${esc(best.name.toLowerCase())}</b> would reach ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} more.`});
  $('sentence').innerHTML=s;
- lastDraw=()=>draw(list,v);lastDraw();
- $('legend').innerHTML=list.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join('');
+ lastDraw=()=>draw(list.filter(x=>x.k==='cur'||!hid.includes(x.k)),v);lastDraw();
+ $('legend').innerHTML=list.map(x=>x.k==='cur'?`<span class="lg on"><i style="background:${x.col}"></i>${esc(x.name)}</span>`:`<button type="button" class="lg" data-k="${x.k}" aria-pressed="${!hid.includes(x.k)}"><i style="background:${x.col}"></i>${esc(x.name)}</button>`).join('')+`<span class="lgh">${t({pt:'Toque para mostrar ou esconder no gráfico.',en:'Tap to show or hide on the chart.'})}</span>`;
  const ft=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
  document.querySelector('#tbl tbody').innerHTML=list.map(x=>{const o=OPTS.find(y=>y.k===x.k);
   return`<tr class="${x.k==='cur'?'cur':''}"><td><b>${esc(x.name)}</b></td><td class="n">${pct(x.rate)}</td><td>${o?`<span class="pill r${o.risk}">${t(RISK)[o.risk]}</span>`:`<span class="pill r1">${t(RISK)[1]}</span>`}</td><td>${o?t(o.acc):ACCTS[v.a].k==='td'?t(OPTS[1].acc):t(OPTS[0].acc)}</td><td class="n">${fmt(x.pts.at(-1))}</td><td class="n">${x.k==='cur'?'–':ft(x.pts.at(-1)-end)}</td></tr>`}).join('');
@@ -634,8 +646,8 @@ function draw(list,v){
  const step=niceStep((max-min)/(H<300?3:5));let g='';
  for(let k=Math.ceil(min/step)*step;k<=max;k+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="${L-8}" y="${y(k)+4}" text-anchor="end">${k>=1000?'$'+Math.round(k/1000)+'k':'$'+Math.round(k)}</text>`;
  const ev=W<520?Math.ceil(v.yrs/4):Math.ceil(v.yrs/8);
- const today=t({pt:'hoje',en:'today'}),yl=W<520?t({pt:'a',en:'y'}):t({pt:' anos',en:' yrs'});
- for(let i=0;i<=v.yrs;i+=ev)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i===0?today:i+yl}</text>`;
+ const today=t({pt:'hoje',en:'today'}),yl=i=>W<520?i+t({pt:'a',en:'y'}):i+(i===1?t({pt:' ano',en:' yr'}):t({pt:' anos',en:' yrs'}));
+ for(let i=0;i<=v.yrs;i+=ev)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i===0?today:yl(i)}</text>`;
  const ln=list.map(sr=>`<path class="ln" fill="none" stroke="${sr.col}" stroke-width="${sr.k==='cur'?4:2.5}" ${sr.k==='etf'||sr.k==='sup'?'stroke-dasharray="7 5"':''} stroke-linejoin="round" d="${sr.pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p).toFixed(1)).join('')}"/>`).join('');
  s.innerHTML=g+ln+`<circle cx="${x(v.yrs)}" cy="${y(list[0].pts.at(-1))}" r="5" fill="var(--ink)"/>`;
 }
@@ -669,6 +681,7 @@ function setView(v,scroll){
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);calc();const tb=document.querySelector('.tabsbar');window.scrollTo({top:Math.min(window.scrollY,tb.offsetTop),behavior:'smooth'})});
 $('f').addEventListener('submit',e=>{e.preventDefault();setView('res',true)});
 $('editBtn').addEventListener('click',()=>setView('form',true));
+$('legend').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;hid=hid.includes(k)?hid.filter(x=>x!==k):[...hid,k];calc()});
 $('infHint').addEventListener('click',e=>{if(e.target.id==='infReset'){$('inf').value=INFL.rate;infTouched=false;calc()}});
 
 /* accounts */
@@ -789,11 +802,12 @@ try{saved=JSON.parse(localStorage.getItem('invAU')||'null')}catch(e){}
 lang=saved?.lang||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
 if(Array.isArray(saved?.months)&&saved.months.length===12)months=saved.months.map(x=>Math.max(0,+x||0));
 fillSelects();
-if(saved){for(const k of ['amt','acct','rate','add','inc','res','yrs','inf','bank','bname']){if(saved[k]!=null&&$(k))$(k).value=saved[k]}}
+if(saved){for(const k of ['amt','acct','rate','add','inc','incs','res','yrs','inf','bank','bname']){if(saved[k]!=null&&$(k))$(k).value=saved[k]}}
 if(!$('bank').value)$('bank').value='cba';
 if(!$('acct').value)$('acct').value='1';
 if(!saved||$('rate').value==='')preset();
 infTouched=!!saved?.infTouched;
+if(Array.isArray(saved?.hid))hid=saved.hid.filter(x=>['bn','td','etf','sup','sv','tx'].includes(x));
 if(!infTouched)$('inf').value=INFL.rate;
 setMode(!!saved?.varMode);
 
