@@ -18,7 +18,7 @@ Site estático (GitHub Pages) com contas de usuário pelo Supabase.
    const WW_CONFIG={supabaseUrl:'https://SEU-PROJETO.supabase.co',supabaseKey:'SUA-CHAVE-ANON'};
    ```
 4. Em **Authentication → URL Configuration**, coloque em **Site URL** e em **Redirect URLs**
-   o endereço do site, por exemplo `https://SEU-USUARIO.github.io/wattlewise/`.
+   o endereço do site, por exemplo `https://wattlewise.github.io/`.
 5. Os cadastrados aparecem em **Authentication → Users**.
 
 Sem essa configuração o site funciona em **modo de demonstração**: o cadastro fica salvo só no navegador.
@@ -26,7 +26,7 @@ Sem essa configuração o site funciona em **modo de demonstração**: o cadastr
 ## Publicar no GitHub Pages
 
 Repositório → **Settings → Pages** → Source: **Deploy from a branch**, branch `main`, pasta `/ (root)`.
-O endereço fica `https://SEU-USUARIO.github.io/wattlewise/`.
+O endereço fica `https://wattlewise.github.io/`.
 
 ## Antes de divulgar
 
