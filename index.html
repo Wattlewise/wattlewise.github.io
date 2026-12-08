@@ -99,6 +99,7 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
 .help p{font-size:15px}
 .btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--mag);color:#fff;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
+.bnRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
 .warn{border-left:4px solid var(--brown);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0;margin-top:18px}
 .wtxt{color:var(--brown);font-size:13px;margin-top:8px}
@@ -149,7 +150,7 @@ footer{font-size:14px;color:var(--mute)}
 <input id="amt" type="number" inputmode="decimal" min="0" step="100" value="15000">
 <label for="bank" data-i="l_bank">Em qual banco</label>
 <select id="bank"></select>
-<div id="bnBox" hidden><label for="bname" data-i="l_bname">Nome do seu banco</label><input id="bname" maxlength="60" autocomplete="off" placeholder="Suncorp, BOQ, Great Southern Bank..."><p class="hint" data-i="bn_hint">Usamos só o nome do banco, sem ligar a você, para saber quais incluir nas próximas versões.</p></div>
+<div id="bnBox" hidden><label for="bname" data-i="l_bname">Nome do seu banco</label><div class="bnRow"><input id="bname" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Suncorp, BOQ, Great Southern Bank..."><button type="button" class="btn" id="bnOk" data-i="b_bnok">Confirmar</button></div><p class="amsg" id="bnMsg" role="status"></p><p class="hint" data-i="bn_hint">Usamos só o nome do banco, sem ligar a você, para saber quais incluir nas próximas versões.</p></div>
 <label for="acct" data-i="l_acct">Tipo de conta onde o dinheiro está</label>
 <select id="acct"></select>
 <label for="rate" data-i="l_rate">Taxa que o banco paga (% ao ano)</label>
@@ -316,7 +317,7 @@ const EN={
 h1:'What your money earns today, and where else it could go',
 lead:'Enter how much you have saved and where it is. The calculator shows your real return (after tax and inflation) and compares it with other banks and the main options in Australia. It does not choose for you: it explains each path so you can decide with confidence.',
 n1:'Calculator',n2:'Month by month',n3:'Other banks',n4:'Compare options',n5:'Help me decide',n6:'The basics',n7:'Glossary',
-l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_bname:'Name of your bank',bn_hint:'We only use the bank’s name, not linked to you, to decide which banks to add next.',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
+l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_bname:'Name of your bank',b_bnok:'Confirm',bn_hint:'We only use the bank’s name, not linked to you, to decide which banks to add next.',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
 h_sum:'Don’t know your rate? Find it in 1 minute',
 h_p:'Open the transaction list for this account and look for an entry called <b>“Credit interest”</b>, “Interest” or “Bonus interest”. It appears once a month, usually on the last day. If there are two, add them up and type the total here:',
 l_ci:'Interest received last month (A$)',b_ci:'Use this rate',h_where:'Where to find the rate in the app:',
@@ -583,12 +584,17 @@ let aMode='sign',user=null;
 /* bank names people type when theirs isn't listed: anonymous, for deciding which banks to add */
 function reportBank(){
  const nm=$('bname').value.trim().replace(/\s+/g,' ').slice(0,60);
- if(!sb||nm.length<2||!BK($('bank').value).x)return;
+ if(nm.length<2){msg('bnMsg',t({pt:'Digite o nome do banco (pelo menos 2 letras).',en:'Type the bank’s name (at least 2 letters).'}));$('bname').focus();return}
+ $('bname').value=nm;calc();
+ msg('bnMsg',t({pt:`Pronto! Os resultados agora usam o ${nm}. Obrigado: isso nos ajuda a decidir quais bancos incluir.`,en:`Done! Results now use ${nm}. Thank you: this helps us decide which banks to add.`}),true);
+ if(!sb||!BK($('bank').value).x)return;
  let sent=[];try{sent=JSON.parse(localStorage.getItem('wwBanks')||'[]')}catch(x){}
  if(sent.includes(nm.toLowerCase()))return;
  sb.from('bank_requests').insert({name:nm,lang}).then(({error})=>{if(!error){sent.push(nm.toLowerCase());try{localStorage.setItem('wwBanks',JSON.stringify(sent.slice(-20)))}catch(x){}}});
 }
-$('bname').addEventListener('change',reportBank);
+$('bnOk').addEventListener('click',reportBank);
+$('bname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();reportBank()}});
+$('bname').addEventListener('input',()=>msg('bnMsg',''));
 function msg(id,text,ok){const e=$(id);e.textContent=text||'';e.className='amsg'+(text?(ok?' ok':' err'):'')}
 function renderAuth(){
  $('tSign').setAttribute('aria-pressed',aMode==='sign');$('tLog').setAttribute('aria-pressed',aMode==='log');
