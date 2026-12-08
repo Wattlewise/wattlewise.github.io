@@ -149,6 +149,7 @@ footer{font-size:14px;color:var(--mute)}
 <input id="amt" type="number" inputmode="decimal" min="0" step="100" value="15000">
 <label for="bank" data-i="l_bank">Em qual banco</label>
 <select id="bank"></select>
+<div id="bnBox" hidden><label for="bname" data-i="l_bname">Nome do seu banco</label><input id="bname" maxlength="60" autocomplete="off" placeholder="Suncorp, BOQ, Great Southern Bank..."><p class="hint" data-i="bn_hint">Usamos só o nome do banco, sem ligar a você, para saber quais incluir nas próximas versões.</p></div>
 <label for="acct" data-i="l_acct">Tipo de conta onde o dinheiro está</label>
 <select id="acct"></select>
 <label for="rate" data-i="l_rate">Taxa que o banco paga (% ao ano)</label>
@@ -315,7 +316,7 @@ const EN={
 h1:'What your money earns today, and where else it could go',
 lead:'Enter how much you have saved and where it is. The calculator shows your real return (after tax and inflation) and compares it with other banks and the main options in Australia. It does not choose for you: it explains each path so you can decide with confidence.',
 n1:'Calculator',n2:'Month by month',n3:'Other banks',n4:'Compare options',n5:'Help me decide',n6:'The basics',n7:'Glossary',
-l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
+l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_bname:'Name of your bank',bn_hint:'We only use the bank’s name, not linked to you, to decide which banks to add next.',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
 h_sum:'Don’t know your rate? Find it in 1 minute',
 h_p:'Open the transaction list for this account and look for an entry called <b>“Credit interest”</b>, “Interest” or “Bonus interest”. It appears once a month, usually on the last day. If there are two, add them up and type the total here:',
 l_ci:'Interest received last month (A$)',b_ci:'Use this rate',h_where:'Where to find the rate in the app:',
@@ -364,8 +365,9 @@ const BANKS=[
 {k:'ubk',name:'Ubank',short:'Ubank',prod:'Save',base:.10,max:5.9,td:4.6,cond:{pt:'Depositar A$500+ por mês na conta Spend.',en:'Deposit A$500+ a month into the Spend account.'}},
 {k:'ben',name:'Bendigo Bank',short:'Bendigo',prod:'Reward Saver',base:.10,max:4.9,td:4.5,cond:{pt:'Um depósito e nenhum saque no mês.',en:'One deposit and no withdrawals in the month.'}},
 {k:'dig',name:{pt:'Outro banco digital',en:'Other digital bank'},short:{pt:'Banco digital',en:'Digital bank'},prod:{pt:'conta poupança',en:'savings account'},base:.5,max:5.8,td:4.6,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1},
-{k:'oth',name:{pt:'Outro banco',en:'Other bank'},short:{pt:'Seu banco',en:'Your bank'},prod:{pt:'conta poupança',en:'savings account'},base:1,max:5,td:4.4,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1}];
+{k:'oth',name:{pt:'Meu banco não está na lista',en:'My bank isn’t listed'},short:{pt:'Seu banco',en:'Your bank'},prod:{pt:'conta poupança',en:'savings account'},base:1,max:5,td:4.4,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1}];
 const BK=k=>BANKS.find(b=>b.k===k)||BANKS[0];
+const shortName=v=>{const b=BK(v.bank);return b.x&&v.bname?v.bname:t(b.short)};
 const ACCTS=[
 {k:'tx',name:{pt:'Conta corrente / transacional (everyday)',en:'Everyday / transaction account'}},
 {k:'sv',name:{pt:'Poupança básica (sem bônus)',en:'Savings, base rate only (no bonus)'}},
@@ -496,11 +498,11 @@ function quiz(){
 }
 function vals(){
  const n=id=>Math.max(0,parseFloat($(id).value)||0);
- return{P:n('amt'),r:n('rate'),m:n('add'),inc:n('inc'),res:$('res').value,yrs:parseInt($('yrs').value),inf:parseFloat($('inf').value)||0,a:parseInt($('acct').value),bank:$('bank').value};
+ return{P:n('amt'),r:n('rate'),m:n('add'),inc:n('inc'),res:$('res').value,yrs:parseInt($('yrs').value),inf:parseFloat($('inf').value)||0,a:parseInt($('acct').value),bank:$('bank').value,bname:$('bname').value.trim().slice(0,60)};
 }
 function series(v){
  const tax=marg(v.inc,v.res),cur=ACCTS[v.a];
- const list=[{k:'cur',name:t({pt:'Hoje: ',en:'Today: '})+t(BK(v.bank).short),rate:v.r,col:'var(--ink)',tax}];
+ const list=[{k:'cur',name:t({pt:'Hoje: ',en:'Today: '})+shortName(v),rate:v.r,col:'var(--ink)',tax}];
  OPTS.forEach(o=>{
   if(o.k===cur.k)return;
   const x=o.k==='etf'?Math.min(tax,.25):o.k==='sup'?.15:tax;
@@ -510,7 +512,7 @@ function series(v){
  return{list,tax};
 }
 function save(v){
- try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,lang,varMode,months}))}catch(e){}
+ try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months}))}catch(e){}
 }
 function calc(){
  const v=vals();save(v);
@@ -541,10 +543,11 @@ function calc(){
   return`<tr class="${x.k==='cur'?'cur':''}"><td><b>${esc(x.name)}</b></td><td class="n">${pct(x.rate)}</td><td>${o?`<span class="pill r${o.risk}">${t(RISK)[o.risk]}</span>`:`<span class="pill r1">${t(RISK)[1]}</span>`}</td><td>${o?t(o.acc):ACCTS[v.a].k==='td'?t(OPTS[1].acc):t(OPTS[0].acc)}</td><td class="n">${fmt(x.pts.at(-1))}</td><td class="n">${x.k==='cur'?'–':ft(x.pts.at(-1)-end)}</td></tr>`}).join('');
  document.querySelector('#mtbl tbody').innerHTML=rows.map(r=>`<tr><td>${esc(mname(r[0]))}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt2(r[2])}</td><td class="n">${fmt(r[3])}</td></tr>`).join('');
  document.querySelector('#mtbl tfoot').innerHTML=`<tr><td>${t({pt:'Total no ano',en:'Year total'})}</td><td class="n">${fmt(dy)}</td><td class="n">${fmt2(y1)}</td><td class="n">${fmt(b)}</td></tr>`;
- const bk=BK(v.bank);
- $('rhint').textContent=t({pt:`${t(bk.short)} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) Estimativa: confira e corrija se for diferente.`,en:`${t(bk.short)} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) Estimate: check and correct it if different.`});
- const q=`${bk.x?'':t(bk.short)+' '}${t(bk.prod)} interest rate`;
- $('where').textContent=t({pt:`abra o app ${bk.x?'do banco':t(bk.short)}, toque na conta e procure “Account details”, “Interest rate” ou “Rates”. Muitos apps mostram a taxa básica e a de bônus separadas. Se não achar, pesquise “${q}” no site do banco.`,en:`open the ${bk.x?'bank’s':t(bk.short)} app, tap the account and look for “Account details”, “Interest rate” or “Rates”. Many apps show the base and bonus rates separately. If you can’t find it, search “${q}” on the bank’s website.`});
+ const bk=BK(v.bank),sn=shortName(v),own=bk.x&&!!v.bname;
+ $('bnBox').hidden=!bk.x;
+ $('rhint').textContent=t({pt:`${sn} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) Estimativa: confira e corrija se for diferente.`,en:`${sn} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) Estimate: check and correct it if different.`});
+ const q=`${bk.x&&!own?'':sn+' '}${t(bk.prod)} interest rate`;
+ $('where').textContent=t({pt:`abra o app ${bk.x&&!own?'do banco':sn}, toque na conta e procure “Account details”, “Interest rate” ou “Rates”. Muitos apps mostram a taxa básica e a de bônus separadas. Se não achar, pesquise “${q}” no site do banco.`,en:`open the ${bk.x&&!own?'bank’s':sn} app, tap the account and look for “Account details”, “Interest rate” or “Rates”. Many apps show the base and bonus rates separately. If you can’t find it, search “${q}” on the bank’s website.`});
  document.querySelector('#btbl tbody').innerHTML=BANKS.filter(x=>!x.x).map(x=>({x,hi:grow(v.P,v.m,x.max,v.yrs,tax).at(-1),lo:grow(v.P,v.m,x.base,v.yrs,tax).at(-1)})).sort((a,c)=>c.hi-a.hi).map(({x,hi,lo})=>{const pr=t(x.prod);return`<tr class="${x.k===v.bank?'mine':''}"><td><b>${esc(pr.startsWith(x.short)?pr:x.short+' · '+pr)}</b>${x.k===v.bank?t({pt:' (seu banco)',en:' (your bank)'}):''}<span class="small">${esc(t(x.cond))}</span></td><td class="n">${pct(x.max)}</td><td class="n"><b>${fmt(hi)}</b></td><td class="n">${pct(x.base)}</td><td class="n">${fmt(lo)}</td><td class="n">${ft(hi-end)}</td></tr>`}).join('');
  const tot=months.reduce((a,c)=>a+c,0);
  $('mSum').textContent=t({pt:`Total por ano: ${fmt(tot)} (média de ${fmt(tot/12)} por mês).`,en:`Yearly total: ${fmt(tot)} (average ${fmt(tot/12)} a month).`});
@@ -576,6 +579,15 @@ function niceStep(r){const p=10**Math.floor(Math.log10(r||1)),n=r/p;return(n<1.5
 const sb=(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey&&window.supabase)?window.supabase.createClient(WW_CONFIG.supabaseUrl,WW_CONFIG.supabaseKey):null;
 const configured=!!(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey);
 let aMode='sign',user=null;
+/* bank names people type when theirs isn't listed: anonymous, for deciding which banks to add */
+function reportBank(){
+ const nm=$('bname').value.trim().replace(/\s+/g,' ').slice(0,60);
+ if(!sb||nm.length<2||!BK($('bank').value).x)return;
+ let sent=[];try{sent=JSON.parse(localStorage.getItem('wwBanks')||'[]')}catch(x){}
+ if(sent.includes(nm.toLowerCase()))return;
+ sb.from('bank_requests').insert({name:nm,lang}).then(({error})=>{if(!error){sent.push(nm.toLowerCase());try{localStorage.setItem('wwBanks',JSON.stringify(sent.slice(-20)))}catch(x){}}});
+}
+$('bname').addEventListener('change',reportBank);
 function msg(id,text,ok){const e=$(id);e.textContent=text||'';e.className='amsg'+(text?(ok?' ok':' err'):'')}
 function renderAuth(){
  $('tSign').setAttribute('aria-pressed',aMode==='sign');$('tLog').setAttribute('aria-pressed',aMode==='log');
@@ -681,7 +693,7 @@ try{saved=JSON.parse(localStorage.getItem('invAU')||'null')}catch(e){}
 lang=saved?.lang||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
 if(Array.isArray(saved?.months)&&saved.months.length===12)months=saved.months.map(x=>Math.max(0,+x||0));
 fillSelects();
-if(saved){for(const k of ['amt','acct','rate','add','inc','res','yrs','inf','bank']){if(saved[k]!=null&&$(k))$(k).value=saved[k]}}
+if(saved){for(const k of ['amt','acct','rate','add','inc','res','yrs','inf','bank','bname']){if(saved[k]!=null&&$(k))$(k).value=saved[k]}}
 if(!$('bank').value)$('bank').value='cba';
 if(!$('acct').value)$('acct').value='1';
 if(!saved||$('rate').value==='')preset();
