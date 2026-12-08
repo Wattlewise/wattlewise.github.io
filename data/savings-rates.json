@@ -147,5 +147,14 @@
         "source": "https://www.bendigobank.com.au/personal/accounts/term-deposits/rates/"
       }
     }
-  ]
+  ],
+  "inflation": {
+    "annual_rate": 4.9,
+    "period_end": "2026-10",
+    "released": "2026-11-25",
+    "next_release": "2027-01-06",
+    "measure": "Monthly CPI, all groups, 12-month change (headline)",
+    "trimmed_mean": 3.8,
+    "source": "https://www.abs.gov.au/media-centre/media-releases/cpi-rose-49-year-october-2026"
+  }
 }

@@ -205,8 +205,9 @@ footer{font-size:14px;color:var(--mute)}
 
 <div class="row2">
 <div><label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="1000" value="70000"></div>
-<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="0.1" value="3.5"></div>
+<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="0.1" value="4.9"></div>
 </div>
+<p class="hint" id="infHint"></p>
 <label for="res" data-i="l_res">Situação fiscal</label>
 <select id="res"></select>
 <label for="yrs"><span data-i="l_yrs">Prazo</span>: <span id="yv">5</span> <span class="yw"></span></label>
@@ -389,6 +390,9 @@ foot:'<p><b>General information, not financial advice.</b> This guide does not c
 const PT={};
 document.querySelectorAll('[data-i]').forEach(e=>PT[e.dataset.i]=e.innerHTML);
 
+/* Official annual inflation (ABS monthly CPI, 12 months to `month`). Updated by the daily task. */
+const INFL={rate:4.9,month:'2026-10',released:'2026-11-25',next:'2027-01-06',source:'https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia'};
+let infTouched=false;
 const BANKS=[
 {k:'cba',ev:'Smart Access',name:'Commonwealth Bank (CommBank)',short:'CommBank',prod:'GoalSaver',base:.10,max:5.5,td:5.3,tdn:{pt:'Oferta especial de 5,40% por tempo limitado.',en:'Limited-time special offer of 5.40%.'},cond:{pt:'1 depósito ou mais e saldo maior no fim do mês.',en:'1+ deposit and a higher balance at month end.'}},
 {k:'wbc',ev:'Westpac Choice',name:'Westpac',short:'Westpac',prod:'Westpac Life',base:.10,max:5.5,td:4.75,tdn:{pt:'5,30% só para quem já é cliente.',en:'5.30% for existing customers only.'},cond:{pt:'1 depósito ou mais, saldo crescendo e nunca abaixo de A$0.',en:'1+ deposit, balance grows and never goes below A$0.'}},
@@ -565,11 +569,12 @@ function series(v){
  return{list,tax};
 }
 function save(v){
- try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months,view,tab}))}catch(e){}
+ try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months,view,tab,infTouched}))}catch(e){}
 }
 function calc(){
  const v=vals();save(v);
  if(view==='res')sumText();
+ infHintRender(v);
  $('yv').textContent=v.yrs;
  document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
  document.querySelectorAll('.yy').forEach(e=>e.textContent=v.yrs);
@@ -608,6 +613,12 @@ function calc(){
  $('mSum').textContent=t({pt:`Total por ano: ${fmt(tot)} (média de ${fmt(tot/12)} por mês).`,en:`Yearly total: ${fmt(tot)} (average ${fmt(tot/12)} a month).`});
  $('mWarn').hidden=!months.some(x=>x===0);
  ciCalc();
+}
+function infHintRender(v){
+ const [y,m]=INFL.month.split('-').map(Number);
+ const mo=new Date(y,m-1,1).toLocaleString(lang==='en'?'en-AU':'pt-BR',{month:'long',year:'numeric'});
+ const off=Math.abs(v.inf-INFL.rate)>0.001;
+ $('infHint').innerHTML=t({pt:`Inflação oficial: <b>${pct(INFL.rate)}</b> nos 12 meses até ${mo} (<a href="${INFL.source}" target="_blank" rel="noopener">ABS</a>). Você pode mudar para testar outro cenário.`,en:`Official inflation: <b>${pct(INFL.rate)}</b> over the 12 months to ${mo} (<a href="${INFL.source}" target="_blank" rel="noopener">ABS</a>). You can change it to test another scenario.`})+(off?` <button type="button" class="linkb" id="infReset" style="min-height:0">${t({pt:'Usar o valor oficial',en:'Use the official figure'})}</button>`:'');
 }
 function ciCalc(){
  const c=parseFloat($('ci').value),P=parseFloat($('amt').value)||0;
@@ -658,6 +669,7 @@ function setView(v,scroll){
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);calc();const tb=document.querySelector('.tabsbar');window.scrollTo({top:Math.min(window.scrollY,tb.offsetTop),behavior:'smooth'})});
 $('f').addEventListener('submit',e=>{e.preventDefault();setView('res',true)});
 $('editBtn').addEventListener('click',()=>setView('form',true));
+$('infHint').addEventListener('click',e=>{if(e.target.id==='infReset'){$('inf').value=INFL.rate;infTouched=false;calc()}});
 
 /* accounts */
 const sb=(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey&&window.supabase)?window.supabase.createClient(WW_CONFIG.supabaseUrl,WW_CONFIG.supabaseKey):null;
@@ -781,6 +793,8 @@ if(saved){for(const k of ['amt','acct','rate','add','inc','res','yrs','inf','ban
 if(!$('bank').value)$('bank').value='cba';
 if(!$('acct').value)$('acct').value='1';
 if(!saved||$('rate').value==='')preset();
+infTouched=!!saved?.infTouched;
+if(!infTouched)$('inf').value=INFL.rate;
 setMode(!!saved?.varMode);
 
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.q]=+b.dataset.i2;quiz()});
@@ -790,6 +804,7 @@ $('bank').addEventListener('change',()=>{fillAcct();preset();calc()});
 $('f').addEventListener('input',e=>{
  const id=e.target.id;
  if(id==='ci')return ciCalc();
+ if(id==='inf')infTouched=true;
  if(e.target.dataset.m!=null)months[+e.target.dataset.m]=Math.max(0,parseFloat(e.target.value)||0);
  if(id!=='acct'&&id!=='bank')calc();
 });
