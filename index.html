@@ -172,21 +172,21 @@ footer{font-size:14px;color:var(--mute)}
 <p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra o rendimento real (depois do imposto e da inflação) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
 <ol class="how"><li data-i="how1"><b>Coloque seus dados</b>quanto tem guardado, em que banco e quanto pretende guardar por mês.</li><li data-i="how2"><b>Veja os resultados por abas</b>resumo, mês a mês, outros bancos, comparação e ajuda para decidir.</li></ol>
 </div>
-<form class="panel" id="f">
+<form class="panel" id="f" novalidate>
 <label for="amt" data-i="l_amt">Quanto você tem guardado (A$)</label>
-<input id="amt" type="number" inputmode="decimal" min="0" step="100" value="15000">
+<input id="amt" type="number" inputmode="decimal" min="0" step="any" value="15000">
 <label for="bank" data-i="l_bank">Em qual banco</label>
 <select id="bank"></select>
 <div id="bnBox" hidden><label for="bname" data-i="l_bname">Nome do seu banco</label><div class="bnRow"><input id="bname" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Suncorp, BOQ, Great Southern Bank..."><button type="button" class="btn" id="bnOk" data-i="b_bnok">Confirmar</button></div><p class="amsg" id="bnMsg" role="status"></p><p class="hint" data-i="bn_hint">Usamos só o nome do banco, sem ligar a você, para saber quais incluir nas próximas versões.</p></div>
 <label for="acct" data-i="l_acct">Tipo de conta onde o dinheiro está</label>
 <select id="acct"></select>
 <label for="rate" data-i="l_rate">Taxa que o banco paga (% ao ano)</label>
-<input id="rate" type="number" inputmode="decimal" step="0.05" min="0" max="20">
+<input id="rate" type="number" inputmode="decimal" step="any" min="0" max="20">
 <div class="hint" id="rhint"></div>
 <details class="help"><summary data-i="h_sum">Não sabe a taxa? Descubra em 1 minuto</summary>
 <p data-i="h_p">Abra o extrato (lista de transações) dessa conta e procure a entrada <b>“Credit interest”</b>, “Interest” ou “Bonus interest”. Ela aparece uma vez por mês, geralmente no último dia. Some as duas se aparecerem separadas e digite aqui:</p>
 <label for="ci" data-i="l_ci">Juros recebidos no último mês (A$)</label>
-<input id="ci" type="number" inputmode="decimal" step="0.01" min="0" placeholder="18.75">
+<input id="ci" type="number" inputmode="decimal" step="any" min="0" placeholder="18.75">
 <p class="hint" id="ciout"></p>
 <button type="button" id="ciuse" class="btn" disabled data-i="b_ci">Usar esta taxa</button>
 <p style="margin-top:12px"><b data-i="h_where">Onde ver a taxa no app:</b> <span id="where"></span></p>
@@ -194,7 +194,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <span class="lbl" data-i="l_dep">Depósitos por mês</span>
 <div class="seg" role="group"><button type="button" id="mFix" aria-pressed="true" data-i="b_fix">Mesmo valor todo mês</button><button type="button" id="mVar" aria-pressed="false" data-i="b_var">Valor diferente por mês</button></div>
-<div id="fixBox"><label for="add" data-i="l_add">Valor por mês (A$)</label><input id="add" type="number" inputmode="decimal" min="0" step="50" value="300"></div>
+<div id="fixBox"><label for="add" data-i="l_add">Valor por mês (A$)</label><input id="add" type="number" inputmode="decimal" min="0" step="any" value="300"></div>
 <div id="varBox" hidden>
 <p class="hint" data-i="varhint">Digite quanto pretende guardar em cada mês do ano. O mesmo padrão se repete nos anos seguintes. Exemplo já preenchido: mais em julho (restituição do imposto), menos em dezembro e janeiro.</p>
 <div class="months" id="months"></div>
@@ -204,8 +204,8 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 
 <div class="row2">
-<div><label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="1000" value="70000"></div>
-<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="0.1" value="4.9"></div>
+<div><label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="any" value="70000"></div>
+<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9"></div>
 </div>
 <p class="hint" id="infHint"></p>
 <label for="res" data-i="l_res">Situação fiscal</label>
@@ -521,7 +521,7 @@ function fillSelects(){
 }
 function renderMonths(){
  const order=[...Array(12)].map((_,j)=>(CM+1+j)%12);
- $('months').innerHTML=order.map(m=>`<div><label for="mo${m}">${esc(mname(m))}</label><input id="mo${m}" data-m="${m}" type="number" inputmode="decimal" min="0" step="50" value="${months[m]}"></div>`).join('');
+ $('months').innerHTML=order.map(m=>`<div><label for="mo${m}">${esc(mname(m))}</label><input id="mo${m}" data-m="${m}" type="number" inputmode="decimal" min="0" step="any" value="${months[m]}"></div>`).join('');
 }
 function setMode(v){
  varMode=v;$('mFix').setAttribute('aria-pressed',!v);$('mVar').setAttribute('aria-pressed',v);
