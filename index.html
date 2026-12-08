@@ -15,7 +15,7 @@
    COLOUR sea #bfe3ee band, land #fbfbf2 ground, contour brown, route magenta accent, ink; wattle gold only in the logo
    TYPE Overpass 800 + Overpass
    LAYOUT laptop: inputs left, big result + chart right; phone: title, result, chart, inputs */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4c5d66,#9fb5bd);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5aa8);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9dccd,#244150);--green:light-dark(#2d7a4b,#6fd096)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#3f4e57,#a9bfc7);--gold:#f2b705;--ongold:#13242e;--link:light-dark(#0b5cad,#8ec2ff);--c-bn:light-dark(#16865a,#4fd39a);--c-td:light-dark(#2563c9,#7aa9ff);--c-etf:light-dark(#c2187a,#ff6fb5);--c-sup:light-dark(#c25e0b,#ffa04d);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5aa8);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9dccd,#244150);--green:light-dark(#2d7a4b,#6fd096)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,7 @@ h1{font-size:clamp(30px,4.6vw,48px)}
 h2{font-size:clamp(24px,3vw,34px)}
 h3{font-size:19px}
 p{margin:0 0 .8em;max-width:68ch}
-a{color:var(--mag)}
+a{color:var(--link)}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--sea);padding-top:18px}
@@ -44,13 +44,13 @@ a{color:var(--mag)}
 label,.lbl{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 form>label:first-child{margin-top:0}
 input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--link);outline-offset:1px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.hint{font-size:13px;color:var(--mute);margin-top:4px}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--mag)}
+.hint{font-size:14px;color:var(--mute);margin-top:4px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:6px 8px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.2}
-.seg button[aria-pressed=true]{background:var(--mag);color:#fff}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ongold)}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .months label{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
 .months input{padding:8px;min-height:40px}
@@ -71,7 +71,7 @@ span.lg{border-color:transparent;padding-left:0;cursor:default}
 button.lg[aria-pressed=false]{color:var(--mute);border-style:dashed}
 button.lg[aria-pressed=false] i{opacity:.25}
 .lgh{font-size:13px;color:var(--mute);align-self:center}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -93,19 +93,26 @@ tfoot td{font-weight:800;border-bottom:0}
 .q p{font-weight:600;margin-bottom:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.opts button[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--card));font-weight:600}
+.opts button[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--card));font-weight:600}
 .steps{margin:0;padding-left:1.3em}
 .steps li{margin-bottom:12px}
 .steps li b{display:block}
 .alt{background:var(--sea)}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
 summary{font-weight:600;cursor:pointer;min-height:28px}
+.more{margin-top:18px;background:var(--bg)}
+.more summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;min-height:32px}
+.more summary::before{content:'+';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px;line-height:1;margin-right:2px;align-self:center}
+.more[open] summary::before{content:'\2212'}
+.msum{font-weight:400;font-size:14px;color:var(--mute)}
+.more[open] .msum{display:none}
 .help{margin-top:10px;background:var(--bg);font-size:15px}
 .help p{font-size:15px}
-.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--mag);color:#fff;cursor:pointer}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--gold);color:var(--ongold);cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
+.btn:hover{filter:brightness(1.05)}
 .bnRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
+.small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
 .warn{border-left:4px solid var(--brown);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0;margin-top:18px}
 .wtxt{color:var(--brown);font-size:13px;margin-top:8px}
 footer{font-size:14px;color:var(--mute)}
@@ -124,9 +131,9 @@ footer{font-size:14px;color:var(--mute)}
 .perks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
 .perks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:#f2b705}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
-.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--mag)}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
 .wide{width:100%;margin-top:16px}
-.linkb{font:inherit;font-size:15px;background:none;border:0;color:var(--mag);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.linkb{font:inherit;font-size:15px;background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
 .amsg{font-size:15px;margin:10px 0 0}
 .amsg.err{color:var(--brown)}
 .amsg.ok{color:var(--green)}
@@ -148,7 +155,7 @@ footer{font-size:14px;color:var(--mute)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -8px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;font:inherit;font-weight:600;font-size:15px;min-height:46px;padding:8px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mag)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
 .tabs button:hover{color:var(--ink)}
 #resumo .res{min-height:560px}
 @media(max-width:820px){.formwrap{grid-template-columns:minmax(0,1fr)}#resumo .res{min-height:0}}
@@ -208,15 +215,18 @@ footer{font-size:14px;color:var(--mute)}
 <p class="wtxt" id="mWarn" hidden data-i="mwarn">Há meses sem depósito. Contas com bônus que exigem depósito mensal podem pagar só a taxa básica nesses meses.</p>
 </div>
 
+<details class="more" id="more"><summary><span data-i="more_s">Mais opções</span><span class="msum" id="moreSum"></span></summary>
+<p class="hint" data-i="more_h">Já vem preenchido com valores comuns. Ajuste para um resultado mais preciso.</p>
 <label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="any" value="70000">
 <label for="incs" data-i="l_incs">Essa renda inclui o super?</label><select id="incs"></select>
 <p class="hint" id="supHint"></p>
 <label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="any" value="4.9">
 <p class="hint" id="infHint"></p>
-<label for="res" data-i="l_res">Situação fiscal</label>
+<label for="res" data-i="l_res">Você é residente fiscal na Austrália?</label>
 <select id="res"></select>
-<label for="yrs"><span data-i="l_yrs">Prazo</span>: <span id="yv">5</span> <span class="yw"></span></label>
+<label for="yrs"><span data-i="l_yrs">Simular por</span>: <span id="yv">5</span> <span class="yw"></span></label>
 <input id="yrs" type="range" min="1" max="20" value="5">
+</details>
 <button type="submit" class="btn wide go" data-i="b_go">Ver meus resultados</button>
 </form>
 </div>
@@ -233,12 +243,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="big">
 <div><span data-i="k1">Rende por mês hoje (antes do imposto)</span><b id="kMonth"></b></div>
 <div><span data-i="k2">Juros no 1º ano, já com imposto</span><b id="kYear"></b></div>
-<div id="kRealBox"><span data-i="k3">Ganho real ao ano (acima da inflação)</span><b id="kReal"></b></div>
+<div id="kRealBox"><span data-i="k3">Quanto você ganha acima da inflação, por ano</span><b id="kReal"></b></div>
 </div>
 <p id="sentence" style="max-width:none"></p>
 <div class="fig"><svg id="chart" role="img"></svg></div>
 <div class="legend" id="legend"></div>
-<div class="note"><span data-i="cn1">Valores depois do imposto sobre os juros. Sua alíquota marginal:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas dos bancos tiradas das páginas oficiais em 9/12/2026: confirme antes de decidir.</span></div>
+<div class="note"><span data-i="cn1">Valores já descontando o imposto sobre os juros. Seu imposto sobre juros:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas dos bancos tiradas das páginas oficiais em 9/12/2026: confirme antes de decidir.</span></div>
 </div>
 </div>
 </section>
@@ -364,9 +374,9 @@ l_dep:'Monthly deposits',b_fix:'Same amount every month',b_var:'Different amount
 varhint:'Type how much you plan to save in each month of the year. The same pattern repeats in later years. Example filled in: more in July (tax refund), less in December and January.',
 b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
 mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
-l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_incs:'Does this income include super?',l_res:'Tax residency',l_yrs:'Time frame',
-k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'Real gain per year (above inflation)',
-cn1:'Figures are after tax on interest. Your marginal rate:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
+l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_incs:'Does this income include super?',more_s:'More options',more_h:'Already filled in with common values. Adjust them for a more accurate result.',l_res:'Are you an Australian resident for tax?',l_yrs:'Simulate for',
+k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'What you gain above inflation, per year',
+cn1:'Figures are after tax on interest. Your tax on interest:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
 mes_h:'Month by month in the first year',
 mes_p:'What you deposit, what the bank pays in interest and how the balance grows each month, in the account your money is in today. Interest here is before tax, as it shows on your statement: tax is paid once a year in your tax return.',
 mes_n:'Change the deposits in the calculator above to see the effect here.',
@@ -417,24 +427,24 @@ const ACCTS=[
 {k:'bn',name:{pt:'Poupança com bônus (cumprindo as regras)',en:'Bonus savings (meeting the conditions)'}},
 {k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'}}];
 const OPTS=[
-{k:'bn',name:{pt:'Poupança com bônus',en:'Bonus savings account'},rate:5.5,risk:1,acc:{pt:'Imediato',en:'Instant'},col:'#2d7a4b',fcs:true,
+{k:'bn',name:{pt:'Poupança com bônus',en:'Bonus savings account'},rate:5.5,risk:1,acc:{pt:'Imediato',en:'Instant'},col:'var(--c-bn)',fcs:true,
 what:{pt:'Conta de poupança que paga uma taxa maior se você cumprir regras todo mês, como depositar um valor mínimo e não sacar.',en:'A savings account that pays a higher rate if you meet monthly conditions, such as a minimum deposit and no withdrawals.'},
 why:{pt:'Rende bem mais que a conta comum com o mesmo risco (garantia do governo) e o dinheiro continua disponível.',en:'Earns far more than an everyday account at the same risk (government guarantee), and your money stays available.'},
 watch:{pt:'Se quebrar a regra num mês, recebe só a taxa básica, geralmente muito menor. Muitas têm limite de saldo para o bônus.',en:'Miss a condition and you get only the base rate that month, usually much lower. Many cap the balance that earns the bonus.'},
 fits:{pt:'Reserva de emergência e objetivos de até 2 a 3 anos.',en:'Emergency funds and goals up to 2–3 years away.'}},
-{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},rate:5.3,risk:1,acc:{pt:'Preso no prazo',en:'Locked for the term'},col:'#0d7680',fcs:true,
+{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},rate:5.3,risk:1,acc:{pt:'Preso no prazo',en:'Locked for the term'},col:'var(--c-td)',fcs:true,
 what:{pt:'Você deixa o dinheiro parado por um prazo fixo (3 meses a 5 anos) e a taxa fica travada.',en:'You lock money away for a fixed term (3 months to 5 years) at a fixed rate.'},
 why:{pt:'Taxa garantida durante todo o prazo, sem regras mensais. Bom se você acha que os juros vão cair.',en:'The rate is guaranteed for the whole term, with no monthly rules. Useful if you expect rates to fall.'},
 watch:{pt:'Sacar antes costuma exigir aviso de 31 dias e reduz os juros. Na renovação automática a taxa pode ser pior: confira o vencimento.',en:'Early withdrawal usually needs 31 days’ notice and cuts the interest. Auto-renewal may roll you onto a worse rate: watch the maturity date.'},
 fits:{pt:'Dinheiro que você sabe que não vai usar até uma data definida.',en:'Money you know you won’t need until a set date.'}},
-{k:'etf',name:{pt:'ETF diversificado (ações)',en:'Diversified ETF (shares)'},rate:7.5,risk:3,acc:{pt:'Em 2 a 3 dias úteis',en:'2–3 business days'},col:'#d6127e',fcs:false,
+{k:'etf',name:{pt:'ETF diversificado (ações)',en:'Diversified ETF (shares)'},rate:7.5,risk:3,acc:{pt:'Em 2 a 3 dias úteis',en:'2–3 business days'},col:'var(--c-etf)',fcs:false,
 what:{pt:'Fundo negociado na bolsa (ASX) que compra centenas ou milhares de empresas de uma vez, australianas ou do mundo todo.',en:'A fund traded on the stock exchange (ASX) that holds hundreds or thousands of companies at once, Australian or global.'},
 why:{pt:'Historicamente rendeu mais que depósitos no longo prazo, com taxas de administração baixas (em geral 0,04% a 0,3% ao ano).',en:'Has historically beaten deposits over the long run, with low management fees (usually 0.04% to 0.3% a year).'},
 watch:{pt:'O valor sobe e desce todo dia e pode cair 20% a 40% num ano ruim. Sem garantia do governo. Ganhos com venda pagam imposto (CGT).',en:'The value moves daily and can fall 20% to 40% in a bad year. No government guarantee. Gains on sale are taxed (CGT).'},
 fits:{pt:'Objetivos de 7 anos ou mais, para quem aguenta ver o saldo cair sem vender no pânico.',en:'Goals 7+ years away, for people who can watch the balance fall without panic-selling.'}},
-{k:'sup',name:{pt:'Contribuição extra para super',en:'Extra super contributions'},rate:7.0,risk:2,acc:{pt:'Só na aposentadoria',en:'Only at retirement'},col:'#a8551b',fcs:false,
+{k:'sup',name:{pt:'Contribuição extra para super',en:'Extra super contributions'},rate:7.0,risk:2,acc:{pt:'Só na aposentadoria',en:'Only at retirement'},col:'var(--c-sup)',fcs:false,
 what:{pt:'A aposentadoria obrigatória australiana. Você pode colocar dinheiro extra além do que o empregador deposita.',en:'Australia’s compulsory retirement savings. You can add money on top of what your employer pays.'},
-why:{pt:'Contribuições antes do imposto pagam só 15%, menos que a alíquota da maioria das pessoas. Os ganhos dentro do super também pagam menos imposto.',en:'Before-tax contributions are taxed at only 15%, less than most people’s marginal rate. Earnings inside super are also taxed less.'},
+why:{pt:'Contribuições antes do imposto pagam só 15%, menos do que a maioria das pessoas paga de imposto sobre o salário. Os ganhos dentro do super também pagam menos imposto.',en:'Before-tax contributions are taxed at only 15%, less than most people pay on their salary. Earnings inside super are also taxed less.'},
 watch:{pt:'O dinheiro fica preso até a idade de preservação (60 anos). Há limites anuais de contribuição. Quem vai sair da Austrália tem regras próprias (DASP).',en:'The money is locked until preservation age (60). There are annual contribution caps. People leaving Australia have special rules (DASP).'},
 fits:{pt:'Quem já tem reserva e pensa no longo prazo. A simulação é simplificada.',en:'People with an emergency fund already, thinking long term. The simulation is simplified.'}}];
 const OFFSET={name:{pt:'Offset account (se tiver financiamento de casa)',en:'Offset account (if you have a home loan)'},what:{pt:'Conta ligada ao financiamento: cada dólar nela reduz os juros que você paga.',en:'An account linked to your home loan: every dollar in it reduces the interest you pay.'},why:{pt:'“Rende” a taxa do financiamento (muitas vezes acima de 6%) sem imposto, e o dinheiro continua disponível.',en:'“Earns” your loan rate (often above 6%) tax-free, and the money stays available.'},watch:{pt:'Só existe para quem tem financiamento, e algumas cobram tarifa anual.',en:'Only for people with a home loan, and some charge an annual fee.'}};
@@ -443,7 +453,7 @@ const BASICS=[
 [{pt:'Juros compostos',en:'Compound interest'},{pt:'Os juros de um mês passam a render juros no mês seguinte. Com tempo, isso faz muita diferença: por isso começar cedo importa mais do que começar com muito.',en:'This month’s interest earns interest next month. Over time it adds up, which is why starting early matters more than starting big.'}],
 [{pt:'Inflação come o rendimento',en:'Inflation eats your return'},{pt:'Se a conta paga 1,5% e os preços sobem 3,5%, você está perdendo poder de compra, mesmo vendo o saldo crescer. O que importa é o ganho <b>real</b>.',en:'If your account pays 1.5% and prices rise 3.5%, you are losing buying power even as the balance grows. What matters is the <b>real</b> gain.'}],
 [{pt:'Garantia do governo (FCS)',en:'Government guarantee (FCS)'},{pt:'Depósitos em bancos australianos autorizados (ADIs) são garantidos pelo governo até <b>A$250.000 por pessoa, por instituição</b>. ETFs, ações e super não têm essa garantia.',en:'Deposits with authorised Australian banks (ADIs) are guaranteed by the government up to <b>A$250,000 per person, per institution</b>. ETFs, shares and super are not covered.'}],
-[{pt:'Imposto sobre juros',en:'Tax on interest'},{pt:'Juros entram na sua renda e pagam imposto pela sua alíquota marginal. Informe seu <b>TFN</b> ao banco: sem ele, o banco retém 47% dos juros.',en:'Interest is added to your income and taxed at your marginal rate. Give your bank your <b>TFN</b>: without it, the bank withholds 47% of the interest.'}],
+[{pt:'Imposto sobre juros',en:'Tax on interest'},{pt:'Juros entram na sua renda e pagam imposto na mesma faixa do seu salário. Informe seu <b>TFN</b> ao banco: sem ele, o banco retém 47% dos juros.',en:'Interest is added to your income and taxed at the same rate as your salary. Give your bank your <b>TFN</b>: without it, the bank withholds 47% of the interest.'}],
 [{pt:'Risco e prazo andam juntos',en:'Risk and time go together'},{pt:'Dinheiro que você vai usar em menos de 3 anos não deveria estar em algo que pode cair 30% num ano ruim. Dinheiro para daqui a 10 anos ou mais aguenta melhor as oscilações.',en:'Money you need within 3 years shouldn’t sit in something that can drop 30% in a bad year. Money for 10+ years from now can ride out the swings better.'}]];
 const GL=[
 ['ADI',{pt:'Instituição autorizada a receber depósitos (bancos, cooperativas). Só elas têm a garantia FCS.',en:'Authorised deposit-taking institution (banks, credit unions). Only these have the FCS guarantee.'}],
@@ -506,12 +516,12 @@ function acctLabel(b,i,own,withRate){
  const k=ACCTS[i].k,r=acctRate(b,k);
  const rr=withRate&&!(k==='td'&&b.td===null)?` (${k==='bn'&&b.base!==b.max?t({pt:'até ',en:'up to '}):''}${pct(r)}${b.x?t({pt:', estimativa',en:', estimate'}):''})`:'';
  if(b.x&&!own)return t(ACCTS[i].name)+rr;
- if(b.x)return own+': '+t({tx:{pt:'conta corrente',en:'everyday account'},sv:{pt:'poupança sem cumprir as regras do bônus',en:'savings, not meeting the bonus conditions'},bn:{pt:'poupança cumprindo as regras do bônus',en:'savings, meeting the bonus conditions'},td:{pt:'depósito a prazo 12 meses',en:'12-month term deposit'}}[k])+rr;
+ if(b.x)return own+': '+t({tx:{pt:'conta corrente',en:'everyday account'},sv:{pt:'poupança sem bônus',en:'savings, no bonus'},bn:{pt:'poupança com bônus',en:'savings, with bonus'},td:{pt:'depósito a prazo 12 meses',en:'12-month term deposit'}}[k])+rr;
  if(k==='tx')return b.ev+t({pt:', conta corrente',en:', everyday account'})+rr;
  if(k==='td')return b.td===null?t({pt:'Depósito a prazo: este banco não oferece',en:'Term deposit: not offered by this bank'}):t({pt:'Depósito a prazo 12 meses',en:'12-month term deposit'})+rr;
  const pr=t(b.prod);
  if(b.base===b.max)return pr+t({pt:', sem regras de bônus',en:', no bonus conditions'})+rr;
- return pr+(k==='bn'?t({pt:' cumprindo as regras do bônus',en:' meeting the bonus conditions'}):t({pt:' sem cumprir as regras do bônus',en:' not meeting the bonus conditions'}))+rr;
+ return pr+(k==='bn'?t({pt:', com bônus',en:', with bonus'}):t({pt:', sem bônus',en:', no bonus'}))+rr;
 }
 function fillAcct(){
  let av=$('acct').value||'1';const b=BK($('bank').value),own=b.x?$('bname').value.trim():'';
@@ -586,6 +596,7 @@ function calc(){
  const v=vals();save(v);
  if(view==='res')sumText();
  infHintRender(v);
+ $('moreSum').textContent=`${t({pt:'renda',en:'income'})} ${fmt(v.inc)} \u00b7 ${v.res==='nr'?t({pt:'não residente',en:'non-resident'}):t({pt:'residente',en:'resident'})} \u00b7 ${t({pt:'inflação',en:'inflation'})} ${pct(v.inf)} \u00b7 ${v.yrs} ${v.yrs===1?t({pt:'ano',en:'year'}):t({pt:'anos',en:'years'})}`;
  {const tx=taxable(v),sup=tx*SG;$('supHint').textContent=v.inc>0?(v.incs==='in'?t({pt:`Salário tributável: cerca de ${fmt(tx)} por ano. Os outros ${fmt(sup)} (12%) vão para o seu super.`,en:`Taxable salary: about ${fmt(tx)} a year. The other ${fmt(sup)} (12%) goes into your super.`}):t({pt:`Além disso, seu empregador deposita cerca de ${fmt(sup)} por ano (12%) no seu super. Não sabe? Veja no contrato ou no holerite (payslip).`,en:`On top of this, your employer pays about ${fmt(sup)} a year (12%) into your super. Not sure? Check your contract or payslip.`})):''}
  $('yv').textContent=v.yrs;
  document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
