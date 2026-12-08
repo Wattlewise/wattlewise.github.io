@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattleWise</title>
+<meta name="description" content="WattleWise: guia grátis de poupança e investimento na Austrália, em português e inglês. Free savings and investing guide for beginners in Australia.">
+<meta name="claude:search" content="WattleWise is a bilingual (Portuguese and English) savings and investing guide for beginners in Australia. You enter how much you have saved, your bank and account type, and a fixed or month-by-month deposit plan, then see what it earns after tax and inflation, what it would earn at other Australian banks, and how term deposits, ETFs and super compare. Includes a neutral decision quiz, a guide to finding your interest rate, basics and a glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool, calm and honest, for a beginner
+   IDEA a survey map: where your money is now, and the routes it could take
+   PICTURE live growth chart: your current account vs the alternatives, after tax
+   COLOUR sea #bfe3ee band, land #fbfbf2 ground, contour brown, route magenta accent, ink; wattle gold only in the logo
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: inputs left, big result + chart right; phone: title, result, chart, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4c5d66,#9fb5bd);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5aa8);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9dccd,#244150);--green:light-dark(#2d7a4b,#6fd096)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--mag)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);padding-top:18px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,34px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{font:inherit;font-weight:600;font-size:15px;min-height:40px;min-width:52px;padding:6px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lead{font-size:17px;max-width:62ch}
+.nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:14px;font-weight:600}
+.nav a{color:var(--ink);text-decoration-color:var(--brown)}
+.calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label,.lbl{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+form>label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--mag)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:6px 8px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--mag);color:#fff}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.months label{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.months input{padding:8px;min-height:40px}
+.mtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ghost{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.res{display:flex;flex-direction:column}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px 22px;margin-bottom:14px}
+.big div span{display:block;font-size:14px;color:var(--mute)}
+.big b{font-size:clamp(26px,3.4vw,40px);font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.big .neg b{color:var(--brown)}
+.fig{position:relative;min-height:320px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cur td,tr.mine td{background:color-mix(in srgb,var(--sea) 55%,transparent)}
+tfoot td{font-weight:800;border-bottom:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.r1{color:var(--green)}.r2{color:var(--brown)}.r3{color:var(--mag)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:6px}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.card dt{color:var(--mute)}
+.card dd{margin:0}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.q{margin-bottom:16px}
+.q p{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--card));font-weight:600}
+.steps{margin:0;padding-left:1.3em}
+.steps li{margin-bottom:12px}
+.steps li b{display:block}
+.alt{background:var(--sea)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+.help{margin-top:10px;background:var(--bg);font-size:15px}
+.help p{font-size:15px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--mag);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
+.warn{border-left:4px solid var(--brown);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0;margin-top:18px}
+.wtxt{color:var(--brown);font-size:13px;margin-top:8px}
+footer{font-size:14px;color:var(--mute)}
+.hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#hello{font-weight:600;font-size:15px}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:start}
+.perks{margin:0 0 14px;padding:0;list-style:none}
+.perks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.perks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:#f2b705}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--mag)}
+.wide{width:100%;margin-top:16px}
+.linkb{font:inherit;font-size:15px;background:none;border:0;color:var(--mag);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.amsg{font-size:15px;margin:10px 0 0}
+.amsg.err{color:var(--brown)}
+.amsg.ok{color:var(--green)}
+@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.calc,.quiz,.split{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}#btbl td:first-child{display:block;text-align:left;padding-bottom:6px}#btbl td:first-child::before{content:none}.fig{min-height:260px}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){#chart path.ln{transition:d .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top">
+<div class="wrap">
+<div class="brand">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 C16 26 22 18 30 6" stroke="#4f7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#f2b705"><circle cx="13" cy="24" r="4.5"/><circle cx="20" cy="17" r="5"/><circle cx="27" cy="10" r="4"/><circle cx="22" cy="27" r="3.5"/><circle cx="29" cy="19" r="3.5"/></g><g fill="#ffd84a"><circle cx="12" cy="23" r="1.6"/><circle cx="19" cy="16" r="1.8"/><circle cx="26" cy="9" r="1.4"/></g></svg>WattleWise</div>
+<div class="hdr"><span id="hello"></span><button type="button" class="ghost" id="outBtn" hidden data-i="b_out">Sair</button><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+</div>
+<h1 data-i="h1">Quanto o seu dinheiro rende hoje, e para onde ele poderia ir</h1>
+<p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra o rendimento real (depois do imposto e da inflação) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
+<nav class="nav"><a href="#calculadora" data-i="n1">Calculadora</a><a href="#mes" data-i="n2">Mês a mês</a><a href="#bancos" data-i="n3">Outros bancos</a><a href="#comparar" data-i="n4">Comparar opções</a><a href="#decidir" data-i="n5">Ajuda para decidir</a><a href="#basico" data-i="n6">O básico</a><a href="#glossario" data-i="n7">Glossário</a></nav>
+
+<div class="calc" id="calculadora">
+<form class="panel" id="f" onsubmit="return false">
+<label for="amt" data-i="l_amt">Quanto você tem guardado (A$)</label>
+<input id="amt" type="number" inputmode="decimal" min="0" step="100" value="15000">
+<label for="bank" data-i="l_bank">Em qual banco</label>
+<select id="bank"></select>
+<label for="acct" data-i="l_acct">Tipo de conta onde o dinheiro está</label>
+<select id="acct"></select>
+<label for="rate" data-i="l_rate">Taxa que o banco paga (% ao ano)</label>
+<input id="rate" type="number" inputmode="decimal" step="0.05" min="0" max="20">
+<div class="hint" id="rhint"></div>
+<details class="help"><summary data-i="h_sum">Não sabe a taxa? Descubra em 1 minuto</summary>
+<p data-i="h_p">Abra o extrato (lista de transações) dessa conta e procure a entrada <b>“Credit interest”</b>, “Interest” ou “Bonus interest”. Ela aparece uma vez por mês, geralmente no último dia. Some as duas se aparecerem separadas e digite aqui:</p>
+<label for="ci" data-i="l_ci">Juros recebidos no último mês (A$)</label>
+<input id="ci" type="number" inputmode="decimal" step="0.01" min="0" placeholder="18.75">
+<p class="hint" id="ciout"></p>
+<button type="button" id="ciuse" class="btn" disabled data-i="b_ci">Usar esta taxa</button>
+<p style="margin-top:12px"><b data-i="h_where">Onde ver a taxa no app:</b> <span id="where"></span></p>
+</details>
+
+<span class="lbl" data-i="l_dep">Depósitos por mês</span>
+<div class="seg" role="group"><button type="button" id="mFix" aria-pressed="true" data-i="b_fix">Mesmo valor todo mês</button><button type="button" id="mVar" aria-pressed="false" data-i="b_var">Valor diferente por mês</button></div>
+<div id="fixBox"><label for="add" data-i="l_add">Valor por mês (A$)</label><input id="add" type="number" inputmode="decimal" min="0" step="50" value="300"></div>
+<div id="varBox" hidden>
+<p class="hint" data-i="varhint">Digite quanto pretende guardar em cada mês do ano. O mesmo padrão se repete nos anos seguintes. Exemplo já preenchido: mais em julho (restituição do imposto), menos em dezembro e janeiro.</p>
+<div class="months" id="months"></div>
+<div class="mtools"><button type="button" class="ghost" id="mCopy" data-i="b_copy">Preencher todos com o valor fixo</button><button type="button" class="ghost" id="mEx" data-i="b_ex">Voltar ao exemplo</button></div>
+<p class="hint" id="mSum"></p>
+<p class="wtxt" id="mWarn" hidden data-i="mwarn">Há meses sem depósito. Contas com bônus que exigem depósito mensal podem pagar só a taxa básica nesses meses.</p>
+</div>
+
+<div class="row2">
+<div><label for="inc" data-i="l_inc">Renda anual (A$)</label><input id="inc" type="number" inputmode="decimal" min="0" step="1000" value="70000"></div>
+<div><label for="inf" data-i="l_inf">Inflação (% ao ano)</label><input id="inf" type="number" inputmode="decimal" step="0.1" value="3.5"></div>
+</div>
+<label for="res" data-i="l_res">Situação fiscal</label>
+<select id="res"></select>
+<label for="yrs"><span data-i="l_yrs">Prazo</span>: <span id="yv">5</span> <span class="yw"></span></label>
+<input id="yrs" type="range" min="1" max="20" value="5">
+</form>
+
+<div class="res panel">
+<div class="big">
+<div><span data-i="k1">Rende por mês hoje (antes do imposto)</span><b id="kMonth"></b></div>
+<div><span data-i="k2">Juros no 1º ano, já com imposto</span><b id="kYear"></b></div>
+<div id="kRealBox"><span data-i="k3">Ganho real ao ano (acima da inflação)</span><b id="kReal"></b></div>
+</div>
+<p id="sentence" style="max-width:none"></p>
+<div class="fig"><svg id="chart" role="img"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="note"><span data-i="cn1">Valores depois do imposto sobre os juros. Sua alíquota marginal:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas são médias aproximadas de dez/2026: confirme antes de decidir.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="gate">
+<div class="wrap gate">
+<div>
+<h2 data-i="g_h">Crie sua conta grátis para ver o resto</h2>
+<p data-i="g_p">A calculadora acima é aberta para todos. Com uma conta você libera também:</p>
+<ul class="perks" data-i="g_list"><li>Seu dinheiro mês a mês, com os juros de cada mês</li><li>O mesmo dinheiro em 8 bancos australianos</li><li>Comparação com depósito a prazo, ETFs, super e offset</li><li>Questionário neutro para ajudar a decidir</li><li>O básico explicado e um glossário</li></ul>
+<p class="note" data-i="g_free">Grátis. Pedimos só nome e e-mail, e não vendemos nem compartilhamos seus dados.</p>
+<p class="note" id="demo" hidden data-i="g_demo">Modo de demonstração: o cadastro fica salvo só neste navegador até o serviço de contas ser configurado.</p>
+</div>
+<div class="panel">
+<div class="seg" role="group"><button type="button" id="tSign" aria-pressed="true" data-i="t_sign">Criar conta</button><button type="button" id="tLog" aria-pressed="false" data-i="t_log">Já tenho conta</button></div>
+<form id="authF" novalidate>
+<div id="nameBox"><label for="uName" data-i="l_name">Nome</label><input id="uName" autocomplete="name"></div>
+<label for="uMail" data-i="l_mail">E-mail</label><input id="uMail" type="email" autocomplete="email">
+<label for="uPass" data-i="l_pass">Senha (mínimo 8 caracteres)</label><input id="uPass" type="password" autocomplete="new-password">
+<label class="chk" id="okBox" style="margin-top:14px"><input type="checkbox" id="uOk"><span data-i="l_ok">Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+<button class="btn wide" id="authGo" type="submit"></button>
+<button type="button" class="linkb" id="forgot" hidden data-i="b_forgot">Esqueci minha senha</button>
+<p class="amsg" id="amsg" role="status"></p>
+</form>
+<form id="npF" hidden novalidate>
+<h3 data-i="np_h">Crie uma nova senha</h3>
+<label for="npPass" data-i="l_pass">Senha (mínimo 8 caracteres)</label><input id="npPass" type="password" autocomplete="new-password">
+<button class="btn wide" type="submit" data-i="b_np">Salvar nova senha</button>
+<p class="amsg" id="npmsg" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+
+<div id="locked" hidden>
+<section class="band" id="mes">
+<div class="wrap split">
+<div>
+<h2 data-i="mes_h">Mês a mês no primeiro ano</h2>
+<p data-i="mes_p">Quanto você deposita, quanto o banco paga de juros e como o saldo cresce em cada mês, na conta onde o dinheiro está hoje. Os juros aqui são antes do imposto, como aparecem no extrato: o imposto é cobrado uma vez por ano, na declaração.</p>
+<p class="note" data-i="mes_n">Mude os depósitos na calculadora acima para ver o efeito aqui.</p>
+</div>
+<div class="scroll"><table id="mtbl"><thead><tr><th data-i="t_m">Mês</th><th class="n" data-i="t_d">Depósito</th><th class="n" data-i="t_j">Juros</th><th class="n" data-i="t_s">Saldo</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+</div>
+</section>
+
+<section class="band alt" id="bancos">
+<div class="wrap">
+<h2 data-i="bk_h">O mesmo dinheiro em outros bancos</h2>
+<p><span data-i="bk_p1">Saldo ao fim de</span> <span class="yy"></span> <span class="yw"></span> <span data-i="bk_p2">na principal conta de poupança de cada banco, com os seus valores e já com imposto. A maioria só paga a taxa alta se você cumprir regras todo mês, por isso mostramos os dois casos. Todos têm a mesma garantia do governo até A$250 mil.</span></p>
+<div class="scroll panel" style="padding:8px 14px"><table class="stack" id="btbl"><thead><tr><th data-i="bt1">Banco e conta</th><th class="n" data-i="bt2">Cumprindo regras</th><th class="n" data-i="bt3">Saldo final</th><th class="n" data-i="bt4">Sem cumprir</th><th class="n" data-i="bt5">Saldo final</th><th class="n" data-i="bt6">Vs. hoje</th></tr></thead><tbody></tbody></table></div>
+<p class="note" data-i="bk_n">Taxas aproximadas de dez/2026. Só a Westpac Life (0,10% básica, até 6,20%) foi confirmada num comparador; as outras são estimativas a partir das faixas do mercado, e os bancos mudam taxas com frequência. Confira no site do banco antes de abrir conta. “Vs. hoje” usa a taxa com regras cumpridas.</p>
+</div>
+</section>
+
+<section class="band" id="comparar">
+<div class="wrap">
+<h2 data-i="cp_h">O mesmo dinheiro em cada tipo de opção</h2>
+<p data-i="cp_p">Saldo estimado ao fim do prazo escolhido, com os seus valores. Linha destacada: onde o dinheiro está hoje. Mais rendimento quase sempre vem com mais risco, menos acesso ao dinheiro ou mais regras.</p>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th data-i="ct1">Opção</th><th class="n" data-i="ct2">Taxa aprox.</th><th data-i="ct3">Risco</th><th data-i="ct4">Acesso ao dinheiro</th><th class="n" data-i="ct5">Saldo final</th><th class="n" data-i="ct6">Diferença</th></tr></thead><tbody></tbody></table></div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band alt" id="decidir">
+<div class="wrap">
+<h2 data-i="dq_h">Ajuda para decidir: responda e veja o que combina com você</h2>
+<p data-i="dq_p">Não existe “melhor investimento” para todo mundo. O melhor depende de quando você vai precisar do dinheiro e de quanto sobe e desce você aguenta ver.</p>
+<div class="quiz">
+<div id="qs"></div>
+<div class="panel"><h3 data-i="dq_r">O que faz sentido olhar primeiro</h3><ol class="steps" id="advice"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="basico">
+<div class="wrap">
+<h2 data-i="bs_h">O básico, em cinco ideias</h2>
+<div class="cards" id="basics"></div>
+<div class="warn" data-i="bs_w"><b>Antes de investir:</b> tenha uma reserva de emergência (3 a 6 meses de gastos) numa conta com acesso imediato, e quite dívidas caras como cartão de crédito ou empréstimo pessoal. Pagar um cartão de 20% ao ano é um “retorno” garantido de 20%, que nenhum investimento seguro oferece.</div>
+</div>
+</section>
+
+<section class="band" id="glossario" style="padding-top:0">
+<div class="wrap">
+<h2 data-i="gl_h">Glossário</h2>
+<div id="gl"></div>
+</div>
+</section>
+</div>
+
+<footer class="band alt">
+<div class="wrap" data-i="foot">
+<p><b>Informação geral, não é aconselhamento financeiro.</b> Este guia não considera seus objetivos, situação ou necessidades. Taxas, impostos e regras mudam: confirme no seu banco, no <a href="https://www.ato.gov.au">site da ATO</a> e no <a href="https://moneysmart.gov.au">Moneysmart</a> (site oficial do governo, gratuito). Para conselho personalizado, procure um consultor financeiro licenciado (com AFSL), que você pode verificar no <a href="https://moneysmart.gov.au/financial-advice/financial-advisers-register">registro oficial</a>. Veja também a nossa <a href="privacidade.html">política de privacidade</a>.</p>
+<p>Alíquotas usadas: tabela de residentes 2026–27 (0%, 15%, 30%, 37%, 45%) mais 2% de Medicare; não residentes: 10% retido sobre juros. Simplificado: ignora isenções e o escalonamento do Medicare para rendas baixas.</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Supabase settings: Project URL and the anon (public) key, from Supabase > Project Settings > API.
+   Both are safe to publish. Leave empty to run in demo mode (sign-up saved only in the browser). */
+const WW_CONFIG={supabaseUrl:'',supabaseKey:''};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let lang='pt';
+const t=o=>o==null?'':typeof o==='string'?o:(o[lang]??o.pt);
+const EN={
+h1:'What your money earns today, and where else it could go',
+lead:'Enter how much you have saved and where it is. The calculator shows your real return (after tax and inflation) and compares it with other banks and the main options in Australia. It does not choose for you: it explains each path so you can decide with confidence.',
+n1:'Calculator',n2:'Month by month',n3:'Other banks',n4:'Compare options',n5:'Help me decide',n6:'The basics',n7:'Glossary',
+l_amt:'How much you have saved (A$)',l_bank:'Which bank',l_acct:'Type of account the money is in',l_rate:'Interest rate the bank pays (% a year)',
+h_sum:'Don’t know your rate? Find it in 1 minute',
+h_p:'Open the transaction list for this account and look for an entry called <b>“Credit interest”</b>, “Interest” or “Bonus interest”. It appears once a month, usually on the last day. If there are two, add them up and type the total here:',
+l_ci:'Interest received last month (A$)',b_ci:'Use this rate',h_where:'Where to find the rate in the app:',
+l_dep:'Monthly deposits',b_fix:'Same amount every month',b_var:'Different amount each month',l_add:'Amount per month (A$)',
+varhint:'Type how much you plan to save in each month of the year. The same pattern repeats in later years. Example filled in: more in July (tax refund), less in December and January.',
+b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
+mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
+l_inc:'Annual income (A$)',l_inf:'Inflation (% a year)',l_res:'Tax residency',l_yrs:'Time frame',
+k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'Real gain per year (above inflation)',
+cn1:'Figures are after tax on interest. Your marginal rate:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Rates are approximate averages for Dec 2026: check before deciding.',
+mes_h:'Month by month in the first year',
+mes_p:'What you deposit, what the bank pays in interest and how the balance grows each month, in the account your money is in today. Interest here is before tax, as it shows on your statement: tax is paid once a year in your tax return.',
+mes_n:'Change the deposits in the calculator above to see the effect here.',
+t_m:'Month',t_d:'Deposit',t_j:'Interest',t_s:'Balance',
+bk_h:'The same money at other banks',bk_p1:'Balance after',
+bk_p2:'in each bank’s main savings account, with your numbers and after tax. Most only pay the high rate if you meet conditions every month, so both cases are shown. All have the same government guarantee up to A$250k.',
+bt1:'Bank and account',bt2:'Meeting conditions',bt3:'Final balance',bt4:'Not meeting them',bt5:'Final balance',bt6:'Vs. today',
+bk_n:'Approximate rates for Dec 2026. Only Westpac Life (0.10% base, up to 6.20%) was confirmed on a comparison site; the others are estimates from current market ranges, and banks change rates often. Check the bank’s website before opening an account. “Vs. today” uses the rate with conditions met.',
+cp_h:'The same money in each type of option',
+cp_p:'Estimated balance at the end of your time frame, with your numbers. Highlighted row: where your money is today. Higher returns almost always come with more risk, less access to your money or more rules.',
+ct1:'Option',ct2:'Approx. rate',ct3:'Risk',ct4:'Access to money',ct5:'Final balance',ct6:'Difference',
+dq_h:'Help me decide: answer and see what fits you',
+dq_p:'There is no single “best investment” for everyone. It depends on when you will need the money and how much up-and-down you can stomach.',
+dq_r:'What makes sense to look at first',
+bs_h:'The basics, in five ideas',
+bs_w:'<b>Before investing:</b> build an emergency fund (3 to 6 months of expenses) in an account you can access instantly, and pay off expensive debt like credit cards or personal loans. Paying off a 20% credit card is a guaranteed 20% “return” that no safe investment offers.',
+gl_h:'Glossary',
+b_out:'Log out',g_h:'Create your free account to see the rest',g_p:'The calculator above is open to everyone. With an account you also unlock:',
+g_list:'<li>Your money month by month, with each month’s interest</li><li>The same money at 8 Australian banks</li><li>Comparison with term deposits, ETFs, super and offset</li><li>A neutral quiz to help you decide</li><li>The basics explained, plus a glossary</li>',
+g_free:'Free. We only ask for your name and email, and we never sell or share your data.',
+g_demo:'Demo mode: sign-ups are saved only in this browser until the account service is set up.',
+t_sign:'Create account',t_log:'I have an account',l_name:'Name',l_mail:'Email',l_pass:'Password (at least 8 characters)',
+l_ok:'I have read and accept the <a href="privacidade.html" target="_blank" rel="noopener">privacy policy</a>.',
+b_forgot:'Forgot my password',np_h:'Create a new password',b_np:'Save new password',
+foot:'<p><b>General information, not financial advice.</b> This guide does not consider your objectives, situation or needs. Rates, taxes and rules change: check with your bank, the <a href="https://www.ato.gov.au">ATO website</a> and <a href="https://moneysmart.gov.au">Moneysmart</a> (the free official government site). For personal advice, see a licensed financial adviser (with an AFSL), whom you can check on the <a href="https://moneysmart.gov.au/financial-advice/financial-advisers-register">official register</a>. See also our <a href="privacidade.html">privacy policy</a>.</p><p>Tax rates used: 2026–27 resident rates (0%, 15%, 30%, 37%, 45%) plus 2% Medicare levy; non-residents: 10% withheld on interest. Simplified: ignores offsets and the Medicare low-income phase-in.</p>'};
+const PT={};
+document.querySelectorAll('[data-i]').forEach(e=>PT[e.dataset.i]=e.innerHTML);
+
+const BANKS=[
+{k:'cba',name:'Commonwealth Bank (CommBank)',short:'CommBank',prod:'GoalSaver',base:.25,max:5.1,td:4.4,cond:{pt:'Saldo maior no fim do mês do que no início.',en:'Balance higher at the end of the month than at the start.'}},
+{k:'wbc',name:'Westpac',short:'Westpac',prod:{pt:'Westpac Life (18–40 anos)',en:'Westpac Life (ages 18–40)'},base:.10,max:6.2,td:4.5,cond:{pt:'Saldo maior no fim do mês e 5 compras no cartão de débito.',en:'Balance grows each month and 5 debit card purchases.'}},
+{k:'nab',name:'NAB',short:'NAB',prod:'Reward Saver',base:.10,max:5.5,td:4.5,cond:{pt:'Um depósito e nenhum saque no mês.',en:'One deposit and no withdrawals in the month.'}},
+{k:'anz',name:'ANZ',short:'ANZ',prod:'ANZ Plus Save',base:2.3,max:5.6,td:4.5,cond:{pt:'Aumentar o saldo e não sacar no período.',en:'Grow the balance and make no withdrawals in the period.'}},
+{k:'ing',name:'ING',short:'ING',prod:'Savings Maximiser',base:.55,max:5.9,td:4.6,cond:{pt:'Depositar A$1.000+ de outra conta, 5 compras no cartão ING e saldo maior no mês.',en:'Deposit A$1,000+ from another account, 5 ING card purchases and a growing balance.'}},
+{k:'mqg',name:'Macquarie',short:'Macquarie',prod:'Savings Account',base:5.35,max:5.35,td:4.6,cond:{pt:'Sem regras de bônus.',en:'No bonus conditions.'}},
+{k:'ubk',name:'Ubank',short:'Ubank',prod:'Save',base:.10,max:5.9,td:4.6,cond:{pt:'Depositar A$500+ por mês na conta Spend.',en:'Deposit A$500+ a month into the Spend account.'}},
+{k:'ben',name:'Bendigo Bank',short:'Bendigo',prod:'Reward Saver',base:.10,max:4.9,td:4.5,cond:{pt:'Um depósito e nenhum saque no mês.',en:'One deposit and no withdrawals in the month.'}},
+{k:'dig',name:{pt:'Outro banco digital',en:'Other digital bank'},short:{pt:'Banco digital',en:'Digital bank'},prod:{pt:'conta poupança',en:'savings account'},base:.5,max:5.8,td:4.6,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1},
+{k:'oth',name:{pt:'Outro banco',en:'Other bank'},short:{pt:'Seu banco',en:'Your bank'},prod:{pt:'conta poupança',en:'savings account'},base:1,max:5,td:4.4,cond:{pt:'Varia: confira as regras.',en:'Varies: check the conditions.'},x:1}];
+const BK=k=>BANKS.find(b=>b.k===k)||BANKS[0];
+const ACCTS=[
+{k:'tx',name:{pt:'Conta corrente / transacional (everyday)',en:'Everyday / transaction account'}},
+{k:'sv',name:{pt:'Poupança básica (sem bônus)',en:'Savings, base rate only (no bonus)'}},
+{k:'bn',name:{pt:'Poupança com bônus (cumprindo as regras)',en:'Bonus savings (meeting the conditions)'}},
+{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'}}];
+const OPTS=[
+{k:'bn',name:{pt:'Poupança com bônus',en:'Bonus savings account'},rate:5.0,risk:1,acc:{pt:'Imediato',en:'Instant'},col:'#2d7a4b',fcs:true,
+what:{pt:'Conta de poupança que paga uma taxa maior se você cumprir regras todo mês, como depositar um valor mínimo e não sacar.',en:'A savings account that pays a higher rate if you meet monthly conditions, such as a minimum deposit and no withdrawals.'},
+why:{pt:'Rende bem mais que a conta comum com o mesmo risco (garantia do governo) e o dinheiro continua disponível.',en:'Earns far more than an everyday account at the same risk (government guarantee), and your money stays available.'},
+watch:{pt:'Se quebrar a regra num mês, recebe só a taxa básica, geralmente muito menor. Muitas têm limite de saldo para o bônus.',en:'Miss a condition and you get only the base rate that month, usually much lower. Many cap the balance that earns the bonus.'},
+fits:{pt:'Reserva de emergência e objetivos de até 2 a 3 anos.',en:'Emergency funds and goals up to 2–3 years away.'}},
+{k:'td',name:{pt:'Depósito a prazo (term deposit)',en:'Term deposit'},rate:4.6,risk:1,acc:{pt:'Preso no prazo',en:'Locked for the term'},col:'#0d7680',fcs:true,
+what:{pt:'Você deixa o dinheiro parado por um prazo fixo (3 meses a 5 anos) e a taxa fica travada.',en:'You lock money away for a fixed term (3 months to 5 years) at a fixed rate.'},
+why:{pt:'Taxa garantida durante todo o prazo, sem regras mensais. Bom se você acha que os juros vão cair.',en:'The rate is guaranteed for the whole term, with no monthly rules. Useful if you expect rates to fall.'},
+watch:{pt:'Sacar antes costuma exigir aviso de 31 dias e reduz os juros. Na renovação automática a taxa pode ser pior: confira o vencimento.',en:'Early withdrawal usually needs 31 days’ notice and cuts the interest. Auto-renewal may roll you onto a worse rate: watch the maturity date.'},
+fits:{pt:'Dinheiro que você sabe que não vai usar até uma data definida.',en:'Money you know you won’t need until a set date.'}},
+{k:'etf',name:{pt:'ETF diversificado (ações)',en:'Diversified ETF (shares)'},rate:7.5,risk:3,acc:{pt:'Em 2 a 3 dias úteis',en:'2–3 business days'},col:'#d6127e',fcs:false,
+what:{pt:'Fundo negociado na bolsa (ASX) que compra centenas ou milhares de empresas de uma vez, australianas ou do mundo todo.',en:'A fund traded on the stock exchange (ASX) that holds hundreds or thousands of companies at once, Australian or global.'},
+why:{pt:'Historicamente rendeu mais que depósitos no longo prazo, com taxas de administração baixas (em geral 0,04% a 0,3% ao ano).',en:'Has historically beaten deposits over the long run, with low management fees (usually 0.04% to 0.3% a year).'},
+watch:{pt:'O valor sobe e desce todo dia e pode cair 20% a 40% num ano ruim. Sem garantia do governo. Ganhos com venda pagam imposto (CGT).',en:'The value moves daily and can fall 20% to 40% in a bad year. No government guarantee. Gains on sale are taxed (CGT).'},
+fits:{pt:'Objetivos de 7 anos ou mais, para quem aguenta ver o saldo cair sem vender no pânico.',en:'Goals 7+ years away, for people who can watch the balance fall without panic-selling.'}},
+{k:'sup',name:{pt:'Contribuição extra para super',en:'Extra super contributions'},rate:7.0,risk:2,acc:{pt:'Só na aposentadoria',en:'Only at retirement'},col:'#a8551b',fcs:false,
+what:{pt:'A aposentadoria obrigatória australiana. Você pode colocar dinheiro extra além do que o empregador deposita.',en:'Australia’s compulsory retirement savings. You can add money on top of what your employer pays.'},
+why:{pt:'Contribuições antes do imposto pagam só 15%, menos que a alíquota da maioria das pessoas. Os ganhos dentro do super também pagam menos imposto.',en:'Before-tax contributions are taxed at only 15%, less than most people’s marginal rate. Earnings inside super are also taxed less.'},
+watch:{pt:'O dinheiro fica preso até a idade de preservação (60 anos). Há limites anuais de contribuição. Quem vai sair da Austrália tem regras próprias (DASP).',en:'The money is locked until preservation age (60). There are annual contribution caps. People leaving Australia have special rules (DASP).'},
+fits:{pt:'Quem já tem reserva e pensa no longo prazo. A simulação é simplificada.',en:'People with an emergency fund already, thinking long term. The simulation is simplified.'}}];
+const OFFSET={name:{pt:'Offset account (se tiver financiamento de casa)',en:'Offset account (if you have a home loan)'},what:{pt:'Conta ligada ao financiamento: cada dólar nela reduz os juros que você paga.',en:'An account linked to your home loan: every dollar in it reduces the interest you pay.'},why:{pt:'“Rende” a taxa do financiamento (muitas vezes acima de 6%) sem imposto, e o dinheiro continua disponível.',en:'“Earns” your loan rate (often above 6%) tax-free, and the money stays available.'},watch:{pt:'Só existe para quem tem financiamento, e algumas cobram tarifa anual.',en:'Only for people with a home loan, and some charge an annual fee.'}};
+const RISK={pt:['','Baixo','Médio','Alto'],en:['','Low','Medium','High']};
+const BASICS=[
+[{pt:'Juros compostos',en:'Compound interest'},{pt:'Os juros de um mês passam a render juros no mês seguinte. Com tempo, isso faz muita diferença: por isso começar cedo importa mais do que começar com muito.',en:'This month’s interest earns interest next month. Over time it adds up, which is why starting early matters more than starting big.'}],
+[{pt:'Inflação come o rendimento',en:'Inflation eats your return'},{pt:'Se a conta paga 1,5% e os preços sobem 3,5%, você está perdendo poder de compra, mesmo vendo o saldo crescer. O que importa é o ganho <b>real</b>.',en:'If your account pays 1.5% and prices rise 3.5%, you are losing buying power even as the balance grows. What matters is the <b>real</b> gain.'}],
+[{pt:'Garantia do governo (FCS)',en:'Government guarantee (FCS)'},{pt:'Depósitos em bancos australianos autorizados (ADIs) são garantidos pelo governo até <b>A$250.000 por pessoa, por instituição</b>. ETFs, ações e super não têm essa garantia.',en:'Deposits with authorised Australian banks (ADIs) are guaranteed by the government up to <b>A$250,000 per person, per institution</b>. ETFs, shares and super are not covered.'}],
+[{pt:'Imposto sobre juros',en:'Tax on interest'},{pt:'Juros entram na sua renda e pagam imposto pela sua alíquota marginal. Informe seu <b>TFN</b> ao banco: sem ele, o banco retém 47% dos juros.',en:'Interest is added to your income and taxed at your marginal rate. Give your bank your <b>TFN</b>: without it, the bank withholds 47% of the interest.'}],
+[{pt:'Risco e prazo andam juntos',en:'Risk and time go together'},{pt:'Dinheiro que você vai usar em menos de 3 anos não deveria estar em algo que pode cair 30% num ano ruim. Dinheiro para daqui a 10 anos ou mais aguenta melhor as oscilações.',en:'Money you need within 3 years shouldn’t sit in something that can drop 30% in a bad year. Money for 10+ years from now can ride out the swings better.'}]];
+const GL=[
+['ADI',{pt:'Instituição autorizada a receber depósitos (bancos, cooperativas). Só elas têm a garantia FCS.',en:'Authorised deposit-taking institution (banks, credit unions). Only these have the FCS guarantee.'}],
+['ASX',{pt:'A bolsa de valores australiana, onde ETFs e ações são comprados e vendidos.',en:'The Australian stock exchange, where ETFs and shares are bought and sold.'}],
+['Cash rate',{pt:'Taxa básica de juros definida pelo Reserve Bank of Australia (RBA). Quando sobe, as contas de poupança costumam pagar mais.',en:'The official interest rate set by the Reserve Bank of Australia (RBA). When it rises, savings accounts usually pay more.'}],
+['CGT',{pt:'Imposto sobre ganho de capital: pago quando você vende um investimento com lucro. Com mais de 12 meses, residentes têm 50% de desconto.',en:'Capital gains tax: paid when you sell an investment at a profit. Held over 12 months, residents get a 50% discount.'}],
+[{pt:'Corretora',en:'Broker'},{pt:'Plataforma para comprar ETFs e ações. Compare a taxa cobrada por operação antes de escolher.',en:'A platform for buying ETFs and shares. Compare the fee per trade before choosing.'}],
+['DASP',{pt:'Resgate do super para quem deixa a Austrália de vez, com imposto alto (35% a 65%).',en:'Departing Australia superannuation payment: claiming super when you leave for good, taxed heavily (35% to 65%).'}],
+['ETF',{pt:'Fundo com muitos investimentos dentro, negociado na bolsa como uma ação.',en:'A fund holding many investments, traded on the exchange like a share.'}],
+['FCS',{pt:'Garantia do governo de até A$250.000 por pessoa por instituição em depósitos.',en:'Financial Claims Scheme: the government guarantee of up to A$250,000 per person per institution on deposits.'}],
+['Offset account',{pt:'Conta ligada ao financiamento da casa: o saldo reduz os juros da dívida.',en:'An account linked to your home loan: the balance reduces the interest on the loan.'}],
+['p.a.',{pt:'Per annum: ao ano. Taxas sempre aparecem assim na Austrália.',en:'Per annum: per year. Rates in Australia are always quoted this way.'}],
+['Super',{pt:'Superannuation, a previdência obrigatória australiana.',en:'Superannuation, Australia’s compulsory retirement savings.'}],
+['TFN',{pt:'Tax File Number, seu número fiscal. Sem informá-lo ao banco, 47% dos juros são retidos.',en:'Tax File Number. If you don’t give it to your bank, 47% of your interest is withheld.'}]];
+const Q=[
+{id:'em',t:{pt:'Você já tem uma reserva de emergência (3 a 6 meses de gastos)?',en:'Do you have an emergency fund (3 to 6 months of expenses)?'},o:{pt:['Sim','Ainda não'],en:['Yes','Not yet']}},
+{id:'debt',t:{pt:'Tem dívida de cartão de crédito ou empréstimo pessoal?',en:'Do you have credit card or personal loan debt?'},o:{pt:['Não','Sim'],en:['No','Yes']}},
+{id:'when',t:{pt:'Quando você deve precisar desse dinheiro?',en:'When will you likely need this money?'},o:{pt:['Menos de 2 anos','2 a 7 anos','Mais de 7 anos'],en:['Under 2 years','2 to 7 years','Over 7 years']}},
+{id:'drop',t:{pt:'Se o saldo caísse 25% num ano, o que você faria?',en:'If your balance fell 25% in a year, what would you do?'},o:{pt:['Venderia tudo','Ficaria nervoso, mas esperaria','Manteria tranquilo'],en:['Sell everything','Worry, but wait','Stay calm and hold']}},
+{id:'stay',t:{pt:'Pretende continuar morando na Austrália no longo prazo?',en:'Do you plan to stay in Australia long term?'},o:{pt:['Sim','Não sei / provavelmente não'],en:['Yes','Not sure / probably not']}}];
+const ADV={
+debt:[{pt:'Quite primeiro as dívidas caras',en:'Pay off expensive debt first'},{pt:'Cartão e empréstimo pessoal cobram 12% a 22% ao ano. Quitar é o retorno garantido mais alto que existe.',en:'Credit cards and personal loans charge 12% to 22% a year. Paying them off is the highest guaranteed return there is.'}],
+em:[{pt:'Monte a reserva de emergência',en:'Build your emergency fund'},{pt:'Numa poupança com bônus ou conta de acesso imediato, coberta pela garantia do governo. Só depois pense em investir o resto.',en:'In a bonus savings or instant-access account covered by the government guarantee. Only then think about investing the rest.'}],
+w0:[{pt:'Prazo curto: fique no seguro',en:'Short time frame: stay safe'},{pt:'Poupança com bônus ou depósito a prazo que vença antes de você precisar. Evite ações: uma queda pode coincidir com a hora de sacar.',en:'A bonus savings account or a term deposit that matures before you need the money. Avoid shares: a fall could hit just when you need to withdraw.'}],
+w1:[{pt:'Prazo médio: depósito a prazo ou mistura',en:'Medium time frame: term deposits or a mix'},{pt:'Depósitos a prazo escalonados (vencendo em datas diferentes) dão taxa travada. Uma parte pequena em ETF só se você aceitar oscilação.',en:'Laddered term deposits (maturing on different dates) lock in rates. A small slice in an ETF only if you accept the swings.'}],
+w2low:[{pt:'Prazo longo, mas pouca tolerância a queda',en:'Long time frame, low tolerance for falls'},{pt:'Vender na baixa transforma perda temporária em perda real. Se escolher ETF, comece com uma parte pequena ou fique em depósitos até se sentir confortável.',en:'Selling in a downturn turns a temporary loss into a real one. If you choose an ETF, start small, or stay in deposits until you feel comfortable.'}],
+w2:[{pt:'Prazo longo: ETFs diversificados fazem sentido estudar',en:'Long time frame: diversified ETFs are worth learning about'},{pt:'Um ETF amplo de baixa taxa, com aportes mensais, é como muita gente começa. Leia o PDS do fundo e compare corretoras.',en:'A broad, low-fee ETF with monthly contributions is how many people start. Read the fund’s PDS and compare brokers.'}],
+sup:[{pt:'Considere o super',en:'Consider super'},{pt:'Contribuições extras antes do imposto pagam 15%. Bom para longo prazo, mas o dinheiro fica preso até os 60 anos.',en:'Extra before-tax contributions are taxed at 15%. Good for the long term, but the money is locked until 60.'}],
+supno:[{pt:'Cuidado com o super se for embora',en:'Be careful with super if you may leave'},{pt:'Ao sair do país, o resgate (DASP) tem imposto de 35% a 65%. Investimentos fora do super tendem a ser mais flexíveis para você.',en:'When you leave, claiming super (DASP) is taxed at 35% to 65%. Investments outside super are likely more flexible for you.'}],
+end:[{pt:'Confirme as taxas e leia as regras',en:'Check rates and read the conditions'},{pt:'Use a calculadora acima com a taxa real do seu banco e compare em sites como Moneysmart antes de mover o dinheiro.',en:'Use the calculator above with your bank’s real rate and compare on sites like Moneysmart before moving money.'}]};
+const ans={em:0,debt:0,when:1,drop:1,stay:0};
+const EXM=[150,300,300,300,300,300,1000,300,300,300,300,100];
+let months=EXM.slice(),varMode=false,lastDraw=null;
+
+const fmt=v=>'A$ '+Math.round(v).toLocaleString(lang==='en'?'en-AU':'pt-BR');
+const fmt2=v=>'A$ '+v.toLocaleString(lang==='en'?'en-AU':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>v.toLocaleString(lang==='en'?'en-AU':'pt-BR',{maximumFractionDigits:2})+'%';
+const mname=i=>new Date(2026,i,1).toLocaleString(lang==='en'?'en-AU':'pt-BR',{month:'short'}).replace('.','');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CM=new Date().getMonth();
+function dep(i,m){return varMode?months[(CM+i)%12]:m}
+function marg(inc,res){
+ if(res==='nr')return .10;
+ const x=inc<=18200?0:inc<=45000?.15:inc<=135000?.30:inc<=190000?.37:.45;
+ return x>0?x+.02:0;
+}
+function grow(P,m,r,yrs,tax){
+ const mr=r/100*(1-tax)/12,out=[P];let b=P;
+ for(let i=1;i<=yrs*12;i++){b=b*(1+mr)+dep(i,m);if(i%12===0)out.push(b)}
+ return out;
+}
+function acctRate(b,ak){return ak==='tx'?0.01:ak==='sv'?b.base:ak==='bn'?b.max:b.td}
+function preset(){$('rate').value=acctRate(BK($('bank').value),ACCTS[$('acct').value].k)}
+
+function fillSelects(){
+ const bv=$('bank').value||'cba',av=$('acct').value||'1',rv=$('res').value||'r';
+ $('bank').innerHTML=BANKS.map(b=>`<option value="${b.k}">${esc(t(b.name))}</option>`).join('');
+ $('acct').innerHTML=ACCTS.map((a,i)=>`<option value="${i}">${esc(t(a.name))}</option>`).join('');
+ $('res').innerHTML=`<option value="r">${t({pt:'Residente fiscal na Austrália',en:'Australian resident for tax'})}</option><option value="nr">${t({pt:'Não residente fiscal (ex.: alguns vistos temporários)',en:'Non-resident for tax (e.g. some temporary visas)'})}</option>`;
+ $('bank').value=bv;$('acct').value=av;$('res').value=rv;
+}
+function renderMonths(){
+ const order=[...Array(12)].map((_,j)=>(CM+1+j)%12);
+ $('months').innerHTML=order.map(m=>`<div><label for="mo${m}">${esc(mname(m))}</label><input id="mo${m}" data-m="${m}" type="number" inputmode="decimal" min="0" step="50" value="${months[m]}"></div>`).join('');
+}
+function setMode(v){
+ varMode=v;$('mFix').setAttribute('aria-pressed',!v);$('mVar').setAttribute('aria-pressed',v);
+ $('fixBox').hidden=v;$('varBox').hidden=!v;
+}
+function applyLang(l){
+ lang=l;document.documentElement.lang=l==='en'?'en-AU':'pt-BR';
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;e.innerHTML=l==='en'&&EN[k]?EN[k]:PT[k]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('.stack td').forEach(c=>c.removeAttribute('data-l'));
+ $('chart').setAttribute('aria-label',t({pt:'Crescimento do saldo ao longo do tempo para cada opção',en:'Balance growth over time for each option'}));
+ fillSelects();renderMonths();renderStatic();quiz();calc();renderAuth();
+}
+function renderStatic(){
+ $('cards').innerHTML=OPTS.map(o=>`<div class="card"><h3>${t(o.name)}</h3><span class="pill r${o.risk}">${t({pt:'Risco ',en:''})}${t(RISK)[o.risk].toLowerCase()}${t({pt:'',en:' risk'})}</span> <span class="pill" style="color:var(--mute)">${o.fcs?t({pt:'Garantia do governo',en:'Government guarantee'}):t({pt:'Sem garantia',en:'No guarantee'})}</span><dl><dt>${t({pt:'O que é',en:'What it is'})}</dt><dd>${t(o.what)}</dd><dt>${t({pt:'Por que considerar',en:'Why consider it'})}</dt><dd>${t(o.why)}</dd><dt>${t({pt:'Cuidado',en:'Watch out'})}</dt><dd>${t(o.watch)}</dd><dt>${t({pt:'Combina com',en:'Suits'})}</dt><dd>${t(o.fits)}</dd></dl></div>`).join('')
+ +`<div class="card"><h3>${t(OFFSET.name)}</h3><span class="pill r1">${t({pt:'Risco baixo',en:'Low risk'})}</span><dl><dt>${t({pt:'O que é',en:'What it is'})}</dt><dd>${t(OFFSET.what)}</dd><dt>${t({pt:'Por que considerar',en:'Why consider it'})}</dt><dd>${t(OFFSET.why)}</dd><dt>${t({pt:'Cuidado',en:'Watch out'})}</dt><dd>${t(OFFSET.watch)}</dd></dl></div>`;
+ $('basics').innerHTML=BASICS.map(b=>`<div class="card"><h3>${t(b[0])}</h3><p>${t(b[1])}</p></div>`).join('');
+ $('gl').innerHTML=GL.slice().sort((a,b)=>t(a[0]).localeCompare(t(b[0]))).map(g=>`<details><summary>${t(g[0])}</summary>${t(g[1])}</details>`).join('');
+}
+function quiz(){
+ $('qs').innerHTML=Q.map(q=>`<div class="q"><p>${t(q.t)}</p><div class="opts">${t(q.o).map((o,i)=>`<button type="button" data-q="${q.id}" data-i2="${i}" aria-pressed="${ans[q.id]===i}">${o}</button>`).join('')}</div></div>`).join('');
+ const a=[];
+ if(ans.debt===1)a.push(ADV.debt);
+ if(ans.em===1)a.push(ADV.em);
+ if(ans.when===0)a.push(ADV.w0);
+ if(ans.when===1)a.push(ADV.w1);
+ if(ans.when===2)a.push(ans.drop===0?ADV.w2low:ADV.w2);
+ if(ans.when===2)a.push(ans.stay===0?ADV.sup:ADV.supno);
+ a.push(ADV.end);
+ $('advice').innerHTML=a.map(x=>`<li><b>${t(x[0])}</b>${t(x[1])}</li>`).join('');
+}
+function vals(){
+ const n=id=>Math.max(0,parseFloat($(id).value)||0);
+ return{P:n('amt'),r:n('rate'),m:n('add'),inc:n('inc'),res:$('res').value,yrs:parseInt($('yrs').value),inf:parseFloat($('inf').value)||0,a:parseInt($('acct').value),bank:$('bank').value};
+}
+function series(v){
+ const tax=marg(v.inc,v.res),cur=ACCTS[v.a];
+ const list=[{k:'cur',name:t({pt:'Hoje: ',en:'Today: '})+t(BK(v.bank).short),rate:v.r,col:'var(--ink)',tax}];
+ OPTS.forEach(o=>{
+  if(o.k===cur.k)return;
+  const x=o.k==='etf'?Math.min(tax,.25):o.k==='sup'?.15:tax;
+  list.push({...o,name:t(o.name),tax:x});
+ });
+ list.forEach(s=>s.pts=grow(v.P,v.m,s.rate,v.yrs,s.tax));
+ return{list,tax};
+}
+function save(v){
+ try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,lang,varMode,months}))}catch(e){}
+}
+function calc(){
+ const v=vals();save(v);
+ $('yv').textContent=v.yrs;
+ document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
+ document.querySelectorAll('.yy').forEach(e=>e.textContent=v.yrs);
+ const {list,tax}=series(v);
+ const net=v.r*(1-tax);
+ let y1=0,b=v.P,dy=0;
+ const rows=[];
+ for(let i=1;i<=12;i++){const it=b*v.r/100/12,d=dep(i,v.m);b+=it+d;y1+=it;dy+=d;rows.push([(CM+i)%12,d,it,b])}
+ $('kMonth').textContent=fmt(v.P*v.r/100/12);
+ $('kYear').textContent=fmt(y1*(1-tax));
+ const real=(1+net/100)/(1+v.inf/100)-1;
+ $('kReal').textContent=(real>=0?'+':'')+pct(real*100);
+ $('kRealBox').className=real<0?'neg':'';
+ $('taxv').textContent=pct(tax*100);
+ const end=list[0].pts.at(-1),best=list.slice(1).filter(s=>s.risk===1).sort((a,c)=>c.pts.at(-1)-a.pts.at(-1))[0];
+ let s=real<0
+  ?t({pt:`A ${pct(v.r)} ao ano, seu dinheiro cresce no extrato, mas <b>perde para a inflação</b>: em ${v.yrs} ${v.yrs===1?'ano':'anos'} ele compra menos do que hoje.`,en:`At ${pct(v.r)} a year, your balance grows on paper but <b>loses to inflation</b>: in ${v.yrs} ${v.yrs===1?'year':'years'} it will buy less than today.`})
+  :t({pt:`A ${pct(v.r)} ao ano, seu dinheiro <b>ganha da inflação</b>: veja abaixo se outra opção faria isso melhor.`,en:`At ${pct(v.r)} a year, your money <b>beats inflation</b>: see below whether another option would do it better.`});
+ if(best&&best.pts.at(-1)>end)s+=t({pt:` Com o mesmo risco baixo, <b>${esc(best.name.toLowerCase())}</b> chegaria a ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} a mais.`,en:` At the same low risk, a <b>${esc(best.name.toLowerCase())}</b> would reach ${fmt(best.pts.at(-1))}, ${fmt(best.pts.at(-1)-end)} more.`});
+ $('sentence').innerHTML=s;
+ lastDraw=()=>draw(list,v);lastDraw();
+ $('legend').innerHTML=list.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join('');
+ const ft=x=>(x>=0?'+':'−')+fmt(Math.abs(x));
+ document.querySelector('#tbl tbody').innerHTML=list.map(x=>{const o=OPTS.find(y=>y.k===x.k);
+  return`<tr class="${x.k==='cur'?'cur':''}"><td><b>${esc(x.name)}</b></td><td class="n">${pct(x.rate)}</td><td>${o?`<span class="pill r${o.risk}">${t(RISK)[o.risk]}</span>`:`<span class="pill r1">${t(RISK)[1]}</span>`}</td><td>${o?t(o.acc):ACCTS[v.a].k==='td'?t(OPTS[1].acc):t(OPTS[0].acc)}</td><td class="n">${fmt(x.pts.at(-1))}</td><td class="n">${x.k==='cur'?'–':ft(x.pts.at(-1)-end)}</td></tr>`}).join('');
+ document.querySelector('#mtbl tbody').innerHTML=rows.map(r=>`<tr><td>${esc(mname(r[0]))}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt2(r[2])}</td><td class="n">${fmt(r[3])}</td></tr>`).join('');
+ document.querySelector('#mtbl tfoot').innerHTML=`<tr><td>${t({pt:'Total no ano',en:'Year total'})}</td><td class="n">${fmt(dy)}</td><td class="n">${fmt2(y1)}</td><td class="n">${fmt(b)}</td></tr>`;
+ const bk=BK(v.bank);
+ $('rhint').textContent=t({pt:`${t(bk.short)} ${t(bk.prod)}: cerca de ${pct(bk.base)} sem bônus, até ${pct(bk.max)} cumprindo as regras (${t(bk.cond)}) Estimativa: confira e corrija se for diferente.`,en:`${t(bk.short)} ${t(bk.prod)}: about ${pct(bk.base)} without bonus, up to ${pct(bk.max)} meeting the conditions (${t(bk.cond)}) Estimate: check and correct it if different.`});
+ const q=`${bk.x?'':t(bk.short)+' '}${t(bk.prod)} interest rate`;
+ $('where').textContent=t({pt:`abra o app ${bk.x?'do banco':t(bk.short)}, toque na conta e procure “Account details”, “Interest rate” ou “Rates”. Muitos apps mostram a taxa básica e a de bônus separadas. Se não achar, pesquise “${q}” no site do banco.`,en:`open the ${bk.x?'bank’s':t(bk.short)} app, tap the account and look for “Account details”, “Interest rate” or “Rates”. Many apps show the base and bonus rates separately. If you can’t find it, search “${q}” on the bank’s website.`});
+ document.querySelector('#btbl tbody').innerHTML=BANKS.filter(x=>!x.x).map(x=>({x,hi:grow(v.P,v.m,x.max,v.yrs,tax).at(-1),lo:grow(v.P,v.m,x.base,v.yrs,tax).at(-1)})).sort((a,c)=>c.hi-a.hi).map(({x,hi,lo})=>{const pr=t(x.prod);return`<tr class="${x.k===v.bank?'mine':''}"><td><b>${esc(pr.startsWith(x.short)?pr:x.short+' · '+pr)}</b>${x.k===v.bank?t({pt:' (seu banco)',en:' (your bank)'}):''}<span class="small">${esc(t(x.cond))}</span></td><td class="n">${pct(x.max)}</td><td class="n"><b>${fmt(hi)}</b></td><td class="n">${pct(x.base)}</td><td class="n">${fmt(lo)}</td><td class="n">${ft(hi-end)}</td></tr>`}).join('');
+ const tot=months.reduce((a,c)=>a+c,0);
+ $('mSum').textContent=t({pt:`Total por ano: ${fmt(tot)} (média de ${fmt(tot/12)} por mês).`,en:`Yearly total: ${fmt(tot)} (average ${fmt(tot/12)} a month).`});
+ $('mWarn').hidden=!months.some(x=>x===0);
+ ciCalc();
+}
+function ciCalc(){
+ const c=parseFloat($('ci').value),P=parseFloat($('amt').value)||0;
+ if(!(c>0)||!(P>0)){$('ciout').textContent=t({pt:'A taxa é calculada com o saldo informado acima.',en:'The rate is worked out from the balance entered above.'});$('ciuse').disabled=true;return}
+ const r=c*12/P*100;$('ciuse').disabled=false;$('ciuse').dataset.r=r.toFixed(2);
+ $('ciout').textContent=t({pt:`${fmt2(c)} num mês com saldo de ${fmt(P)} equivale a cerca de ${pct(r)} ao ano.`,en:`${fmt2(c)} in a month on a balance of ${fmt(P)} is about ${pct(r)} a year.`});
+}
+function draw(list,v){
+ const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const L=W<520?52:68,R=W<520?12:24,T=16,B=30;
+ const all=list.flatMap(x=>x.pts),max=Math.max(...all)*1.04,min=Math.min(...all)*0.96;
+ const x=i=>L+(W-L-R)*i/v.yrs,y=val=>T+(H-T-B)*(1-(val-min)/(max-min||1));
+ const step=niceStep((max-min)/(H<300?3:5));let g='';
+ for(let k=Math.ceil(min/step)*step;k<=max;k+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="${L-8}" y="${y(k)+4}" text-anchor="end">${k>=1000?'$'+Math.round(k/1000)+'k':'$'+Math.round(k)}</text>`;
+ const ev=W<520?Math.ceil(v.yrs/4):Math.ceil(v.yrs/8);
+ const today=t({pt:'hoje',en:'today'}),yl=W<520?t({pt:'a',en:'y'}):t({pt:' anos',en:' yrs'});
+ for(let i=0;i<=v.yrs;i+=ev)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i===0?today:i+yl}</text>`;
+ const ln=list.map(sr=>`<path class="ln" fill="none" stroke="${sr.col}" stroke-width="${sr.k==='cur'?4:2.5}" ${sr.k==='etf'||sr.k==='sup'?'stroke-dasharray="7 5"':''} stroke-linejoin="round" d="${sr.pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p).toFixed(1)).join('')}"/>`).join('');
+ s.innerHTML=g+ln+`<circle cx="${x(v.yrs)}" cy="${y(list[0].pts.at(-1))}" r="5" fill="var(--ink)"/>`;
+}
+function niceStep(r){const p=10**Math.floor(Math.log10(r||1)),n=r/p;return(n<1.5?1:n<3?2:n<7?5:10)*p}
+
+/* accounts */
+const sb=(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey&&window.supabase)?window.supabase.createClient(WW_CONFIG.supabaseUrl,WW_CONFIG.supabaseKey):null;
+const configured=!!(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey);
+let aMode='sign',user=null;
+function msg(id,text,ok){const e=$(id);e.textContent=text||'';e.className='amsg'+(text?(ok?' ok':' err'):'')}
+function renderAuth(){
+ $('tSign').setAttribute('aria-pressed',aMode==='sign');$('tLog').setAttribute('aria-pressed',aMode==='log');
+ $('nameBox').hidden=aMode!=='sign';$('okBox').hidden=aMode!=='sign';$('forgot').hidden=aMode!=='log';
+ $('uPass').autocomplete=aMode==='sign'?'new-password':'current-password';
+ $('authGo').textContent=aMode==='sign'?t({pt:'Criar conta e ver tudo',en:'Create account and see everything'}):t({pt:'Entrar',en:'Log in'});
+ $('demo').hidden=configured;
+ setUser(user);
+}
+function setUser(u){
+ user=u;$('locked').hidden=!u;$('gate').hidden=!!u;$('outBtn').hidden=!u;
+ const nm=u?(u.user_metadata?.name||u.name||u.email||''):'';
+ $('hello').textContent=u?t({pt:'Olá, ',en:'Hi, '})+nm.split(' ')[0]:'';
+ if(u&&lastDraw)requestAnimationFrame(()=>lastDraw());
+}
+const ERR={pt:{inv:'E-mail ou senha incorretos.',exists:'Este e-mail já tem conta. Use “Já tenho conta”.',mail:'Digite um e-mail válido.',pass:'A senha precisa ter pelo menos 8 caracteres.',name:'Digite seu nome.',ok:'Para continuar, aceite a política de privacidade.',conf:'Confirme seu e-mail primeiro: abra o link que enviamos.',net:'Não foi possível conectar. Tente de novo em instantes.'},en:{inv:'Wrong email or password.',exists:'This email already has an account. Use “I have an account”.',mail:'Enter a valid email.',pass:'The password needs at least 8 characters.',name:'Enter your name.',ok:'To continue, accept the privacy policy.',conf:'Confirm your email first: open the link we sent you.',net:'Could not connect. Please try again shortly.'}};
+const E=k=>ERR[lang][k];
+function friendly(err){const m=(err&&err.message||'').toLowerCase();return m.includes('invalid login')?E('inv'):m.includes('already')?E('exists'):m.includes('not confirmed')?E('conf'):m.includes('password')?E('pass'):m.includes('fetch')||m.includes('network')?E('net'):(err&&err.message)||E('net')}
+$('tSign').addEventListener('click',()=>{aMode='sign';msg('amsg','');renderAuth()});
+$('tLog').addEventListener('click',()=>{aMode='log';msg('amsg','');renderAuth()});
+$('authF').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('uName').value.trim(),email=$('uMail').value.trim(),pass=$('uPass').value;
+ if(aMode==='sign'&&!name)return msg('amsg',E('name'));
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('amsg',E('mail'));
+ if(pass.length<8)return msg('amsg',E('pass'));
+ if(aMode==='sign'&&!$('uOk').checked)return msg('amsg',E('ok'));
+ $('authGo').disabled=true;
+ try{
+  if(!sb){
+   if(configured)throw new Error('network');
+   const u={name:aMode==='sign'?name:(email.split('@')[0]),email};
+   try{localStorage.setItem('wwUser',JSON.stringify(u))}catch(x){}
+   setUser(u);
+  }else if(aMode==='sign'){
+   const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{name,lang},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('already registered');
+   if(data.session)setUser(data.user);
+   else msg('amsg',t({pt:`Quase lá! Enviamos um link para ${email}. Abra o e-mail e clique no link para ativar sua conta.`,en:`Almost there! We sent a link to ${email}. Open the email and click the link to activate your account.`}),true);
+  }else{
+   const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+   if(error)throw error;
+   setUser(data.user);
+  }
+ }catch(err){msg('amsg',friendly(err))}
+ $('authGo').disabled=false;
+});
+$('forgot').addEventListener('click',async()=>{
+ const email=$('uMail').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('amsg',E('mail'));
+ if(!sb)return msg('amsg',t({pt:'No modo de demonstração não há senha para recuperar.',en:'There is no password to reset in demo mode.'}));
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ msg('amsg',error?friendly(error):t({pt:`Se houver uma conta com ${email}, enviamos um link para criar uma nova senha.`,en:`If there is an account for ${email}, we sent a link to set a new password.`}),!error);
+});
+$('npF').addEventListener('submit',async e=>{
+ e.preventDefault();const pass=$('npPass').value;
+ if(pass.length<8)return msg('npmsg',E('pass'));
+ const {error}=await sb.auth.updateUser({password:pass});
+ if(error)return msg('npmsg',friendly(error));
+ $('npF').hidden=true;$('authF').hidden=false;msg('amsg','');
+});
+$('outBtn').addEventListener('click',async()=>{
+ if(sb)await sb.auth.signOut();
+ try{localStorage.removeItem('wwUser')}catch(x){}
+ setUser(null);
+});
+document.querySelector('.nav').addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a||user)return;
+ const tg=document.querySelector(a.getAttribute('href'));
+ if(tg&&$('locked').contains(tg)){e.preventDefault();$('gate').scrollIntoView({behavior:'smooth'})}
+});
+async function initAuth(){
+ if(sb){
+  sb.auth.onAuthStateChange((ev,session)=>{
+   if(ev==='PASSWORD_RECOVERY'){$('authF').hidden=true;$('npF').hidden=false;$('gate').hidden=false;$('gate').scrollIntoView();return}
+   setUser(session?.user||null);
+  });
+  const {data}=await sb.auth.getSession();setUser(data.session?.user||null);
+ }else if(!configured){
+  let u=null;try{u=JSON.parse(localStorage.getItem('wwUser')||'null')}catch(x){}
+  setUser(u);
+ }else{setUser(null);msg('amsg',E('net'))}
+}
+
+/* boot */
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem('invAU')||'null')}catch(e){}
+lang=saved?.lang||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
+if(Array.isArray(saved?.months)&&saved.months.length===12)months=saved.months.map(x=>Math.max(0,+x||0));
+fillSelects();
+if(saved){for(const k of ['amt','acct','rate','add','inc','res','yrs','inf','bank']){if(saved[k]!=null&&$(k))$(k).value=saved[k]}}
+if(!$('bank').value)$('bank').value='cba';
+if(!$('acct').value)$('acct').value='1';
+if(!saved||$('rate').value==='')preset();
+setMode(!!saved?.varMode);
+
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.q]=+b.dataset.i2;quiz()});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.lang)});
+$('acct').addEventListener('change',()=>{preset();calc()});
+$('bank').addEventListener('change',()=>{preset();calc()});
+$('f').addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='ci')return ciCalc();
+ if(e.target.dataset.m!=null)months[+e.target.dataset.m]=Math.max(0,parseFloat(e.target.value)||0);
+ if(id!=='acct'&&id!=='bank')calc();
+});
+$('mFix').addEventListener('click',()=>{setMode(false);calc()});
+$('mVar').addEventListener('click',()=>{setMode(true);calc()});
+$('mCopy').addEventListener('click',()=>{const m=Math.max(0,parseFloat($('add').value)||0);months=months.map(()=>m);renderMonths();calc()});
+$('mEx').addEventListener('click',()=>{months=EXM.slice();renderMonths();calc()});
+$('ciuse').addEventListener('click',()=>{$('rate').value=$('ciuse').dataset.r;calc()});
+const ro=new ResizeObserver(()=>lastDraw&&lastDraw());ro.observe($('chart'));
+applyLang(lang);
+initAuth();
+}
+</script>
+</body>
+</html>
