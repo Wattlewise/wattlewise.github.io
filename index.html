@@ -105,6 +105,14 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
 footer{font-size:14px;color:var(--mute)}
 .hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #hello{font-weight:600;font-size:15px}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.cta h3{margin-bottom:4px}
+.cta .wide{margin-top:12px}
+.ghost.wide{display:block}
+.dlg{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:20px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg::backdrop{background:rgba(13,28,36,.55)}
+.dlgTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:20px}
+.x{font:inherit;font-size:28px;line-height:1;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:start}
 .perks{margin:0 0 14px;padding:0;list-style:none}
 .perks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
@@ -129,7 +137,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap">
 <div class="brand">
 <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 C16 26 22 18 30 6" stroke="#4f7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#f2b705"><circle cx="13" cy="24" r="4.5"/><circle cx="20" cy="17" r="5"/><circle cx="27" cy="10" r="4"/><circle cx="22" cy="27" r="3.5"/><circle cx="29" cy="19" r="3.5"/></g><g fill="#ffd84a"><circle cx="12" cy="23" r="1.6"/><circle cx="19" cy="16" r="1.8"/><circle cx="26" cy="9" r="1.4"/></g></svg>WattleWise</div>
-<div class="hdr"><span id="hello"></span><button type="button" class="ghost" id="outBtn" hidden data-i="b_out">Sair</button><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+<div class="hdr"><span id="hello"></span><button type="button" class="ghost" id="outBtn" hidden data-i="b_out">Sair</button><button type="button" class="ghost" id="hLog" data-i="h_log">Entrar</button><button type="button" class="btn sm" id="hSign" data-i="t_sign">Criar conta</button><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
 </div>
 <h1 data-i="h1">Quanto o seu dinheiro rende hoje, e para onde ele poderia ir</h1>
 <p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra o rendimento real (depois do imposto e da inflação) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
@@ -200,7 +208,16 @@ footer{font-size:14px;color:var(--mute)}
 <p class="note" data-i="g_free">Grátis. Pedimos só nome e e-mail, e não vendemos nem compartilhamos seus dados.</p>
 <p class="note" id="demo" hidden data-i="g_demo">Modo de demonstração: o cadastro fica salvo só neste navegador até o serviço de contas ser configurado.</p>
 </div>
-<div class="panel">
+<div class="panel cta">
+<h3 data-i="cta_h">Leva menos de 1 minuto</h3>
+<button type="button" class="btn wide" id="gSign" data-i="cta_s">Criar conta grátis</button>
+<button type="button" class="ghost wide" id="gLog" data-i="cta_l">Já tenho conta: entrar</button>
+</div>
+</div>
+</section>
+
+<dialog id="authD" class="dlg" aria-labelledby="dlgT">
+<div class="dlgTop"><b id="dlgT"></b><button type="button" class="x" id="dlgX" aria-label="Fechar">×</button></div>
 <div class="seg" role="group"><button type="button" id="tSign" aria-pressed="true" data-i="t_sign">Criar conta</button><button type="button" id="tLog" aria-pressed="false" data-i="t_log">Já tenho conta</button></div>
 <form id="authF" novalidate>
 <div id="nameBox"><label for="uName" data-i="l_name">Nome</label><input id="uName" autocomplete="name"></div>
@@ -217,9 +234,7 @@ footer{font-size:14px;color:var(--mute)}
 <button class="btn wide" type="submit" data-i="b_np">Salvar nova senha</button>
 <p class="amsg" id="npmsg" role="status"></p>
 </form>
-</div>
-</div>
-</section>
+</dialog>
 
 <div id="locked" hidden>
 <section class="band" id="mes">
@@ -328,7 +343,7 @@ dq_r:'What makes sense to look at first',
 bs_h:'The basics, in five ideas',
 bs_w:'<b>Before investing:</b> build an emergency fund (3 to 6 months of expenses) in an account you can access instantly, and pay off expensive debt like credit cards or personal loans. Paying off a 20% credit card is a guaranteed 20% “return” that no safe investment offers.',
 gl_h:'Glossary',
-b_out:'Log out',g_h:'Create your free account to see the rest',g_p:'The calculator above is open to everyone. With an account you also unlock:',
+b_out:'Log out',h_log:'Log in',cta_h:'Takes less than a minute',cta_s:'Create free account',cta_l:'I have an account: log in',g_h:'Create your free account to see the rest',g_p:'The calculator above is open to everyone. With an account you also unlock:',
 g_list:'<li>Your money month by month, with each month’s interest</li><li>The same money at 8 Australian banks</li><li>Comparison with term deposits, ETFs, super and offset</li><li>A neutral quiz to help you decide</li><li>The basics explained, plus a glossary</li>',
 g_free:'Free. We only ask for your name and email, and we never sell or share your data.',
 g_demo:'Demo mode: sign-ups are saved only in this browser until the account service is set up.',
@@ -568,10 +583,13 @@ function renderAuth(){
  $('uPass').autocomplete=aMode==='sign'?'new-password':'current-password';
  $('authGo').textContent=aMode==='sign'?t({pt:'Criar conta e ver tudo',en:'Create account and see everything'}):t({pt:'Entrar',en:'Log in'});
  $('demo').hidden=configured;
+ $('dlgT').textContent=aMode==='sign'?t({pt:'Criar conta grátis',en:'Create a free account'}):t({pt:'Entrar na sua conta',en:'Log in to your account'});
+ $('dlgX').setAttribute('aria-label',t({pt:'Fechar',en:'Close'}));
  setUser(user);
 }
 function setUser(u){
- user=u;$('locked').hidden=!u;$('gate').hidden=!!u;$('outBtn').hidden=!u;
+ user=u;$('locked').hidden=!u;$('gate').hidden=!!u;$('outBtn').hidden=!u;$('hLog').hidden=!!u;$('hSign').hidden=!!u;
+ if(u&&$('authD').open&&$('npF').hidden)$('authD').close();
  const nm=u?(u.user_metadata?.name||u.name||u.email||''):'';
  $('hello').textContent=u?t({pt:'Olá, ',en:'Hi, '})+nm.split(' ')[0]:'';
  if(u&&lastDraw)requestAnimationFrame(()=>lastDraw());
@@ -579,6 +597,17 @@ function setUser(u){
 const ERR={pt:{inv:'E-mail ou senha incorretos.',exists:'Este e-mail já tem conta. Use “Já tenho conta”.',mail:'Digite um e-mail válido.',pass:'A senha precisa ter pelo menos 8 caracteres.',name:'Digite seu nome.',ok:'Para continuar, aceite a política de privacidade.',conf:'Confirme seu e-mail primeiro: abra o link que enviamos.',net:'Não foi possível conectar. Tente de novo em instantes.'},en:{inv:'Wrong email or password.',exists:'This email already has an account. Use “I have an account”.',mail:'Enter a valid email.',pass:'The password needs at least 8 characters.',name:'Enter your name.',ok:'To continue, accept the privacy policy.',conf:'Confirm your email first: open the link we sent you.',net:'Could not connect. Please try again shortly.'}};
 const E=k=>ERR[lang][k];
 function friendly(err){const m=(err&&err.message||'').toLowerCase();return m.includes('invalid login')?E('inv'):m.includes('already')?E('exists'):m.includes('not confirmed')?E('conf'):m.includes('password')?E('pass'):m.includes('fetch')||m.includes('network')?E('net'):(err&&err.message)||E('net')}
+function openAuth(m){
+ aMode=m;msg('amsg','');$('authF').hidden=false;$('npF').hidden=true;renderAuth();
+ const d=$('authD');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}
+ setTimeout(()=>(m==='sign'?$('uName'):$('uMail')).focus(),30);
+}
+$('hSign').addEventListener('click',()=>openAuth('sign'));
+$('hLog').addEventListener('click',()=>openAuth('log'));
+$('gSign').addEventListener('click',()=>openAuth('sign'));
+$('gLog').addEventListener('click',()=>openAuth('log'));
+$('dlgX').addEventListener('click',()=>$('authD').close());
+$('authD').addEventListener('click',e=>{if(e.target===$('authD'))$('authD').close()});
 $('tSign').addEventListener('click',()=>{aMode='sign';msg('amsg','');renderAuth()});
 $('tLog').addEventListener('click',()=>{aMode='log';msg('amsg','');renderAuth()});
 $('authF').addEventListener('submit',async e=>{
@@ -621,7 +650,7 @@ $('npF').addEventListener('submit',async e=>{
  if(pass.length<8)return msg('npmsg',E('pass'));
  const {error}=await sb.auth.updateUser({password:pass});
  if(error)return msg('npmsg',friendly(error));
- $('npF').hidden=true;$('authF').hidden=false;msg('amsg','');
+ $('npF').hidden=true;$('authF').hidden=false;msg('amsg','');$('authD').close();
 });
 $('outBtn').addEventListener('click',async()=>{
  if(sb)await sb.auth.signOut();
@@ -631,12 +660,12 @@ $('outBtn').addEventListener('click',async()=>{
 document.querySelector('.nav').addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a||user)return;
  const tg=document.querySelector(a.getAttribute('href'));
- if(tg&&$('locked').contains(tg)){e.preventDefault();$('gate').scrollIntoView({behavior:'smooth'})}
+ if(tg&&$('locked').contains(tg)){e.preventDefault();$('gate').scrollIntoView({behavior:'smooth'});openAuth('sign')}
 });
 async function initAuth(){
  if(sb){
   sb.auth.onAuthStateChange((ev,session)=>{
-   if(ev==='PASSWORD_RECOVERY'){$('authF').hidden=true;$('npF').hidden=false;$('gate').hidden=false;$('gate').scrollIntoView();return}
+   if(ev==='PASSWORD_RECOVERY'){openAuth('log');$('authF').hidden=true;$('npF').hidden=false;$('dlgT').textContent=t({pt:'Nova senha',en:'New password'});return}
    setUser(session?.user||null);
   });
   const {data}=await sb.auth.getSession();setUser(data.session?.user||null);
