@@ -126,6 +126,28 @@ footer{font-size:14px;color:var(--mute)}
 .amsg.err{color:var(--brown)}
 .amsg.ok{color:var(--green)}
 @media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}}
+.hb{padding-block:14px}
+.hb .brand{margin-bottom:0}
+#vForm{padding-top:clamp(12px,2vw,24px)}
+.formwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,56px);align-items:start}
+.how{list-style:none;margin:22px 0 0;padding:0;counter-reset:h}
+.how li{counter-increment:h;position:relative;padding:12px 0 12px 52px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);max-width:52ch}
+.how li::before{content:counter(h);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--sea);display:grid;place-items:center;font-weight:800}
+.how li b{display:block}
+.go{margin-top:22px;min-height:52px;font-size:17px}
+.tabsbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px 0 2px}
+#sumTxt{font-weight:600;font-size:15px;flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumrow{flex-wrap:nowrap}
+#editBtn{flex:none;min-height:38px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:600;font-size:15px;min-height:46px;padding:8px 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mag)}
+.tabs button:hover{color:var(--ink)}
+#resumo .res{min-height:560px}
+@media(max-width:820px){.formwrap{grid-template-columns:minmax(0,1fr)}#resumo .res{min-height:0}}
+@media(max-width:600px){.how{display:none}#vForm .lead{font-size:16px}}
 @media(max-width:820px){.calc,.quiz,.split{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}#btbl td:first-child{display:block;text-align:left;padding-bottom:6px}#btbl td:first-child::before{content:none}.fig{min-height:260px}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){#chart path.ln{transition:d .3s}}
@@ -134,18 +156,23 @@ footer{font-size:14px;color:var(--mute)}
 </head>
 <body>
 
-<section class="band top">
+<header class="band top hb">
 <div class="wrap">
 <div class="brand">
 <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34 C16 26 22 18 30 6" stroke="#4f7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#f2b705"><circle cx="13" cy="24" r="4.5"/><circle cx="20" cy="17" r="5"/><circle cx="27" cy="10" r="4"/><circle cx="22" cy="27" r="3.5"/><circle cx="29" cy="19" r="3.5"/></g><g fill="#ffd84a"><circle cx="12" cy="23" r="1.6"/><circle cx="19" cy="16" r="1.8"/><circle cx="26" cy="9" r="1.4"/></g></svg>WattleWise</div>
 <div class="hdr"><span id="hello"></span><button type="button" class="ghost" id="outBtn" hidden data-i="b_out">Sair</button><button type="button" class="ghost" id="hLog" data-i="h_log">Entrar</button><button type="button" class="btn sm" id="hSign" data-i="t_sign">Criar conta</button><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
 </div>
+</div>
+</header>
+
+<section class="band top" id="vForm">
+<div class="wrap formwrap">
+<div class="intro">
 <h1 data-i="h1">Quanto o seu dinheiro rende hoje, e para onde ele poderia ir</h1>
 <p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra o rendimento real (depois do imposto e da inflação) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
-<nav class="nav"><a href="#calculadora" data-i="n1">Calculadora</a><a href="#mes" data-i="n2">Mês a mês</a><a href="#bancos" data-i="n3">Outros bancos</a><a href="#comparar" data-i="n4">Comparar opções</a><a href="#decidir" data-i="n5">Ajuda para decidir</a><a href="#basico" data-i="n6">O básico</a><a href="#glossario" data-i="n7">Glossário</a></nav>
-
-<div class="calc" id="calculadora">
-<form class="panel" id="f" onsubmit="return false">
+<ol class="how"><li data-i="how1"><b>Coloque seus dados</b>quanto tem guardado, em que banco e quanto pretende guardar por mês.</li><li data-i="how2"><b>Veja os resultados por abas</b>resumo, mês a mês, outros bancos, comparação e ajuda para decidir.</li></ol>
+</div>
+<form class="panel" id="f">
 <label for="amt" data-i="l_amt">Quanto você tem guardado (A$)</label>
 <input id="amt" type="number" inputmode="decimal" min="0" step="100" value="15000">
 <label for="bank" data-i="l_bank">Em qual banco</label>
@@ -184,8 +211,18 @@ footer{font-size:14px;color:var(--mute)}
 <select id="res"></select>
 <label for="yrs"><span data-i="l_yrs">Prazo</span>: <span id="yv">5</span> <span class="yw"></span></label>
 <input id="yrs" type="range" min="1" max="20" value="5">
+<button type="submit" class="btn wide go" data-i="b_go">Ver meus resultados</button>
 </form>
+</div>
+</section>
 
+<div id="vRes" hidden>
+<div class="tabsbar"><div class="wrap">
+<div class="sumrow"><span id="sumTxt"></span><button type="button" class="ghost" id="editBtn" data-i="b_edit">Editar meus dados</button></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+</div></div>
+<section class="band pane" id="resumo">
+<div class="wrap">
 <div class="res panel">
 <div class="big">
 <div><span data-i="k1">Rende por mês hoje (antes do imposto)</span><b id="kMonth"></b></div>
@@ -198,14 +235,12 @@ footer{font-size:14px;color:var(--mute)}
 <div class="note"><span data-i="cn1">Valores depois do imposto sobre os juros. Sua alíquota marginal:</span> <b id="taxv"></b>. <span data-i="cn2">ETF usa uma média histórica de longo prazo, que não é garantida e varia muito ano a ano. Taxas dos bancos tiradas das páginas oficiais em 9/12/2026: confirme antes de decidir.</span></div>
 </div>
 </div>
-</div>
 </section>
-
 <section class="band" id="gate">
 <div class="wrap gate">
 <div>
 <h2 data-i="g_h">Crie sua conta grátis para ver o resto</h2>
-<p data-i="g_p">A calculadora acima é aberta para todos. Com uma conta você libera também:</p>
+<p data-i="g_p">O resumo é aberto para todos. Com uma conta você libera também as outras abas:</p>
 <ul class="perks" data-i="g_list"><li>Seu dinheiro mês a mês, com os juros de cada mês</li><li>O mesmo dinheiro em 8 bancos australianos</li><li>Comparação com depósito a prazo, ETFs, super e offset</li><li>Questionário neutro para ajudar a decidir</li><li>O básico explicado e um glossário</li></ul>
 <p class="note" data-i="g_free">Grátis. Pedimos só nome e e-mail, e não vendemos nem compartilhamos seus dados.</p>
 <p class="note" id="demo" hidden data-i="g_demo">Modo de demonstração: o cadastro fica salvo só neste navegador até o serviço de contas ser configurado.</p>
@@ -217,6 +252,61 @@ footer{font-size:14px;color:var(--mute)}
 </div>
 </div>
 </section>
+<section class="band pane" id="mes">
+<div class="wrap split">
+<div>
+<h2 data-i="mes_h">Mês a mês no primeiro ano</h2>
+<p data-i="mes_p">Quanto você deposita, quanto o banco paga de juros e como o saldo cresce em cada mês, na conta onde o dinheiro está hoje. Os juros aqui são antes do imposto, como aparecem no extrato: o imposto é cobrado uma vez por ano, na declaração.</p>
+<p class="note" data-i="mes_n">Mude os depósitos na calculadora acima para ver o efeito aqui.</p>
+</div>
+<div class="scroll"><table id="mtbl"><thead><tr><th data-i="t_m">Mês</th><th class="n" data-i="t_d">Depósito</th><th class="n" data-i="t_j">Juros</th><th class="n" data-i="t_s">Saldo</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+</div>
+</section>
+
+<section class="band alt pane" id="bancos">
+<div class="wrap">
+<h2 data-i="bk_h">O mesmo dinheiro em outros bancos</h2>
+<p><span data-i="bk_p1">Saldo ao fim de</span> <span class="yy"></span> <span class="yw"></span> <span data-i="bk_p2">na principal conta de poupança de cada banco, com os seus valores e já com imposto. A maioria só paga a taxa alta se você cumprir regras todo mês, por isso mostramos os dois casos. Todos têm a mesma garantia do governo até A$250 mil.</span></p>
+<div class="scroll panel" style="padding:8px 14px"><table class="stack" id="btbl"><thead><tr><th data-i="bt1">Banco e conta</th><th class="n" data-i="bt2">Cumprindo regras</th><th class="n" data-i="bt3">Saldo final</th><th class="n" data-i="bt4">Sem cumprir</th><th class="n" data-i="bt5">Saldo final</th><th class="n" data-i="bt6">Vs. hoje</th></tr></thead><tbody></tbody></table></div>
+<p class="note" data-i="bk_n">Taxas de poupança e de depósito a prazo tiradas das páginas oficiais dos bancos em 9 de dezembro de 2026. Os bancos mudam taxas com frequência: confira antes de abrir conta. “Vs. hoje” usa a taxa com regras cumpridas.</p>
+</div>
+</section>
+
+<section class="band pane" id="comparar">
+<div class="wrap">
+<h2 data-i="cp_h">O mesmo dinheiro em cada tipo de opção</h2>
+<p data-i="cp_p">Saldo estimado ao fim do prazo escolhido, com os seus valores. Linha destacada: onde o dinheiro está hoje. Mais rendimento quase sempre vem com mais risco, menos acesso ao dinheiro ou mais regras.</p>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th data-i="ct1">Opção</th><th class="n" data-i="ct2">Taxa aprox.</th><th data-i="ct3">Risco</th><th data-i="ct4">Acesso ao dinheiro</th><th class="n" data-i="ct5">Saldo final</th><th class="n" data-i="ct6">Diferença</th></tr></thead><tbody></tbody></table></div>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band alt pane" id="decidir">
+<div class="wrap">
+<h2 data-i="dq_h">Ajuda para decidir: responda e veja o que combina com você</h2>
+<p data-i="dq_p">Não existe “melhor investimento” para todo mundo. O melhor depende de quando você vai precisar do dinheiro e de quanto sobe e desce você aguenta ver.</p>
+<div class="quiz">
+<div id="qs"></div>
+<div class="panel"><h3 data-i="dq_r">O que faz sentido olhar primeiro</h3><ol class="steps" id="advice"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band pane" id="basico">
+<div class="wrap">
+<h2 data-i="bs_h">O básico, em cinco ideias</h2>
+<div class="cards" id="basics"></div>
+<div class="warn" data-i="bs_w"><b>Antes de investir:</b> tenha uma reserva de emergência (3 a 6 meses de gastos) numa conta com acesso imediato, e quite dívidas caras como cartão de crédito ou empréstimo pessoal. Pagar um cartão de 20% ao ano é um “retorno” garantido de 20%, que nenhum investimento seguro oferece.</div>
+</div>
+</section>
+
+<section class="band pane" id="glossario">
+<div class="wrap">
+<h2 data-i="gl_h">Glossário</h2>
+<div id="gl"></div>
+</div>
+</section>
+</div>
 
 <dialog id="authD" class="dlg" aria-labelledby="dlgT">
 <div class="dlgTop"><b id="dlgT"></b><button type="button" class="x" id="dlgX" aria-label="Fechar">×</button></div>
@@ -237,63 +327,6 @@ footer{font-size:14px;color:var(--mute)}
 <p class="amsg" id="npmsg" role="status"></p>
 </form>
 </dialog>
-
-<div id="locked" hidden>
-<section class="band" id="mes">
-<div class="wrap split">
-<div>
-<h2 data-i="mes_h">Mês a mês no primeiro ano</h2>
-<p data-i="mes_p">Quanto você deposita, quanto o banco paga de juros e como o saldo cresce em cada mês, na conta onde o dinheiro está hoje. Os juros aqui são antes do imposto, como aparecem no extrato: o imposto é cobrado uma vez por ano, na declaração.</p>
-<p class="note" data-i="mes_n">Mude os depósitos na calculadora acima para ver o efeito aqui.</p>
-</div>
-<div class="scroll"><table id="mtbl"><thead><tr><th data-i="t_m">Mês</th><th class="n" data-i="t_d">Depósito</th><th class="n" data-i="t_j">Juros</th><th class="n" data-i="t_s">Saldo</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
-</div>
-</section>
-
-<section class="band alt" id="bancos">
-<div class="wrap">
-<h2 data-i="bk_h">O mesmo dinheiro em outros bancos</h2>
-<p><span data-i="bk_p1">Saldo ao fim de</span> <span class="yy"></span> <span class="yw"></span> <span data-i="bk_p2">na principal conta de poupança de cada banco, com os seus valores e já com imposto. A maioria só paga a taxa alta se você cumprir regras todo mês, por isso mostramos os dois casos. Todos têm a mesma garantia do governo até A$250 mil.</span></p>
-<div class="scroll panel" style="padding:8px 14px"><table class="stack" id="btbl"><thead><tr><th data-i="bt1">Banco e conta</th><th class="n" data-i="bt2">Cumprindo regras</th><th class="n" data-i="bt3">Saldo final</th><th class="n" data-i="bt4">Sem cumprir</th><th class="n" data-i="bt5">Saldo final</th><th class="n" data-i="bt6">Vs. hoje</th></tr></thead><tbody></tbody></table></div>
-<p class="note" data-i="bk_n">Taxas de poupança e de depósito a prazo tiradas das páginas oficiais dos bancos em 9 de dezembro de 2026. Os bancos mudam taxas com frequência: confira antes de abrir conta. “Vs. hoje” usa a taxa com regras cumpridas.</p>
-</div>
-</section>
-
-<section class="band" id="comparar">
-<div class="wrap">
-<h2 data-i="cp_h">O mesmo dinheiro em cada tipo de opção</h2>
-<p data-i="cp_p">Saldo estimado ao fim do prazo escolhido, com os seus valores. Linha destacada: onde o dinheiro está hoje. Mais rendimento quase sempre vem com mais risco, menos acesso ao dinheiro ou mais regras.</p>
-<div class="scroll"><table class="stack" id="tbl"><thead><tr><th data-i="ct1">Opção</th><th class="n" data-i="ct2">Taxa aprox.</th><th data-i="ct3">Risco</th><th data-i="ct4">Acesso ao dinheiro</th><th class="n" data-i="ct5">Saldo final</th><th class="n" data-i="ct6">Diferença</th></tr></thead><tbody></tbody></table></div>
-<div class="cards" id="cards"></div>
-</div>
-</section>
-
-<section class="band alt" id="decidir">
-<div class="wrap">
-<h2 data-i="dq_h">Ajuda para decidir: responda e veja o que combina com você</h2>
-<p data-i="dq_p">Não existe “melhor investimento” para todo mundo. O melhor depende de quando você vai precisar do dinheiro e de quanto sobe e desce você aguenta ver.</p>
-<div class="quiz">
-<div id="qs"></div>
-<div class="panel"><h3 data-i="dq_r">O que faz sentido olhar primeiro</h3><ol class="steps" id="advice"></ol></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="basico">
-<div class="wrap">
-<h2 data-i="bs_h">O básico, em cinco ideias</h2>
-<div class="cards" id="basics"></div>
-<div class="warn" data-i="bs_w"><b>Antes de investir:</b> tenha uma reserva de emergência (3 a 6 meses de gastos) numa conta com acesso imediato, e quite dívidas caras como cartão de crédito ou empréstimo pessoal. Pagar um cartão de 20% ao ano é um “retorno” garantido de 20%, que nenhum investimento seguro oferece.</div>
-</div>
-</section>
-
-<section class="band" id="glossario" style="padding-top:0">
-<div class="wrap">
-<h2 data-i="gl_h">Glossário</h2>
-<div id="gl"></div>
-</div>
-</section>
-</div>
 
 <footer class="band alt">
 <div class="wrap" data-i="foot">
@@ -345,7 +378,7 @@ dq_r:'What makes sense to look at first',
 bs_h:'The basics, in five ideas',
 bs_w:'<b>Before investing:</b> build an emergency fund (3 to 6 months of expenses) in an account you can access instantly, and pay off expensive debt like credit cards or personal loans. Paying off a 20% credit card is a guaranteed 20% “return” that no safe investment offers.',
 gl_h:'Glossary',
-b_out:'Log out',h_log:'Log in',cta_h:'Takes less than a minute',cta_s:'Create free account',cta_l:'I have an account: log in',g_h:'Create your free account to see the rest',g_p:'The calculator above is open to everyone. With an account you also unlock:',
+b_out:'Log out',b_go:'See my results',b_edit:'Edit my details',how1:'<b>Enter your details</b>how much you have saved, at which bank and how much you plan to save each month.',how2:'<b>See your results in tabs</b>summary, month by month, other banks, comparison and help to decide.',h_log:'Log in',cta_h:'Takes less than a minute',cta_s:'Create free account',cta_l:'I have an account: log in',g_h:'Create your free account to see the rest',g_p:'The summary is open to everyone. With an account you also unlock the other tabs:',
 g_list:'<li>Your money month by month, with each month’s interest</li><li>The same money at 8 Australian banks</li><li>Comparison with term deposits, ETFs, super and offset</li><li>A neutral quiz to help you decide</li><li>The basics explained, plus a glossary</li>',
 g_free:'Free. We only ask for your name and email, and we never sell or share your data.',
 g_demo:'Demo mode: sign-ups are saved only in this browser until the account service is set up.',
@@ -513,10 +546,11 @@ function series(v){
  return{list,tax};
 }
 function save(v){
- try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months}))}catch(e){}
+ try{localStorage.setItem('invAU',JSON.stringify({amt:v.P,acct:v.a,rate:v.r,add:v.m,inc:v.inc,res:v.res,yrs:v.yrs,inf:v.inf,bank:v.bank,bname:v.bname,lang,varMode,months,view,tab}))}catch(e){}
 }
 function calc(){
  const v=vals();save(v);
+ if(view==='res')sumText();
  $('yv').textContent=v.yrs;
  document.querySelectorAll('.yw').forEach(e=>e.textContent=t(v.yrs===1?{pt:'ano',en:'year'}:{pt:'anos',en:'years'}));
  document.querySelectorAll('.yy').forEach(e=>e.textContent=v.yrs);
@@ -577,6 +611,35 @@ function draw(list,v){
 }
 function niceStep(r){const p=10**Math.floor(Math.log10(r||1)),n=r/p;return(n<1.5?1:n<3?2:n<7?5:10)*p}
 
+/* views and tabs */
+const LOCK='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style="margin-left:6px;vertical-align:-1px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const TABS=[['resumo',{pt:'Resumo',en:'Summary'},0],['mes',{pt:'Mês a mês',en:'Month by month'},1],['bancos',{pt:'Outros bancos',en:'Other banks'},1],['comparar',{pt:'Comparar opções',en:'Compare options'},1],['decidir',{pt:'Ajuda para decidir',en:'Help me decide'},1],['basico',{pt:'O básico',en:'The basics'},1],['glossario',{pt:'Glossário',en:'Glossary'},1]];
+let view='form',tab='resumo';
+function renderTabs(){
+ $('tabs').innerHTML=TABS.map(([id,l,lk])=>`<button type="button" role="tab" data-t="${id}" aria-selected="${id===tab}">${t(l)}${lk&&!user?LOCK:''}</button>`).join('');
+ const on=$('tabs').querySelector('[aria-selected=true]');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function showTab(id){
+ if(!TABS.some(x=>x[0]===id))id='resumo';
+ tab=id;const lk=TABS.find(x=>x[0]===id)[2]&&!user;
+ TABS.forEach(([k])=>$(k).hidden=k!==id||lk);
+ $('gate').hidden=!lk;renderTabs();
+ if(id==='resumo'&&lastDraw)requestAnimationFrame(()=>lastDraw());
+}
+function sumText(){
+ const v=vals();
+ $('sumTxt').textContent=`${fmt(v.P)} \u00b7 ${shortName(v)} \u00b7 ${pct(v.r)} \u00b7 ${t(ACCTS[v.a].name)}`;
+}
+function setView(v,scroll){
+ view=v;$('vForm').hidden=v!=='form';$('vRes').hidden=v!=='res';
+ if(v==='res'){sumText();showTab(tab)}
+ if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+ calc();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);calc();const tb=document.querySelector('.tabsbar');window.scrollTo({top:Math.min(window.scrollY,tb.offsetTop),behavior:'smooth'})});
+$('f').addEventListener('submit',e=>{e.preventDefault();setView('res',true)});
+$('editBtn').addEventListener('click',()=>setView('form',true));
+
 /* accounts */
 const sb=(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey&&window.supabase)?window.supabase.createClient(WW_CONFIG.supabaseUrl,WW_CONFIG.supabaseKey):null;
 const configured=!!(WW_CONFIG.supabaseUrl&&WW_CONFIG.supabaseKey);
@@ -607,7 +670,7 @@ function renderAuth(){
  setUser(user);
 }
 function setUser(u){
- user=u;$('locked').hidden=!u;$('gate').hidden=!!u;$('outBtn').hidden=!u;$('hLog').hidden=!!u;$('hSign').hidden=!!u;
+ user=u;showTab(tab);$('outBtn').hidden=!u;$('hLog').hidden=!!u;$('hSign').hidden=!!u;
  if(u&&$('authD').open&&$('npF').hidden)$('authD').close();
  const nm=u?(u.user_metadata?.name||u.name||u.email||''):'';
  $('hello').textContent=u?t({pt:'Olá, ',en:'Hi, '})+nm.split(' ')[0]:'';
@@ -676,11 +739,6 @@ $('outBtn').addEventListener('click',async()=>{
  try{localStorage.removeItem('wwUser')}catch(x){}
  setUser(null);
 });
-document.querySelector('.nav').addEventListener('click',e=>{
- const a=e.target.closest('a');if(!a||user)return;
- const tg=document.querySelector(a.getAttribute('href'));
- if(tg&&$('locked').contains(tg)){e.preventDefault();$('gate').scrollIntoView({behavior:'smooth'});openAuth('sign')}
-});
 async function initAuth(){
  if(sb){
   sb.auth.onAuthStateChange((ev,session)=>{
@@ -722,7 +780,10 @@ $('mCopy').addEventListener('click',()=>{const m=Math.max(0,parseFloat($('add').
 $('mEx').addEventListener('click',()=>{months=EXM.slice();renderMonths();calc()});
 $('ciuse').addEventListener('click',()=>{$('rate').value=$('ciuse').dataset.r;calc()});
 const ro=new ResizeObserver(()=>lastDraw&&lastDraw());ro.observe($('chart'));
+if(saved&&TABS.some(x=>x[0]===saved.tab))tab=saved.tab;
+view=saved&&saved.view==='res'?'res':'form';
 applyLang(lang);
+setView(view);
 initAuth();
 }
 </script>
