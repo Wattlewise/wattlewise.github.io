@@ -40,6 +40,8 @@ a{color:var(--link)}
 .lang button{font:inherit;font-weight:600;font-size:15px;min-height:40px;min-width:52px;padding:6px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lead{font-size:17px;max-width:62ch}
+.upd{font-size:14px;color:var(--mute);margin-top:-4px}
+.upd::before{content:"✓ ";color:var(--c-bn);font-weight:800}
 .nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:14px;font-weight:600}
 .nav a{color:var(--ink);text-decoration-color:var(--brown)}
 .calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:22px}
@@ -187,6 +189,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="intro">
 <h1 data-i="h1">Quanto o seu dinheiro rende hoje, e para onde ele poderia ir</h1>
 <p class="lead" data-i="lead">Coloque quanto você tem guardado e onde está. A calculadora mostra quanto ele rende de verdade (depois do imposto e da alta dos preços) e compara com outros bancos e com as principais opções na Austrália. Ela não escolhe por você: explica cada caminho para você decidir com segurança.</p>
+<p class="upd" id="upd" hidden></p>
 <ol class="how"><li data-i="how1"><b>Coloque seus dados</b>quanto tem guardado, em que banco e quanto pretende guardar por mês.</li><li data-i="how2"><b>Veja os resultados por abas</b>resumo, mês a mês, outros bancos, comparação e ajuda para decidir.</li></ol>
 </div>
 <form class="panel" id="f" novalidate>
@@ -569,6 +572,7 @@ function applyLang(l){
  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;e.innerHTML=l==='en'&&EN[k]?EN[k]:PT[k]});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
  if($('themeBtn').textContent)themeBtn();
+ if(typeof updRender==='function'&&LC)updRender();
  document.querySelectorAll('.stack td').forEach(c=>c.removeAttribute('data-l'));
  $('chart').setAttribute('aria-label',t({pt:'Crescimento do saldo ao longo do tempo para cada opção',en:'Balance growth over time for each option'}));
  fillSelects();renderMonths();renderStatic();quiz();calc();renderAuth();
@@ -841,6 +845,14 @@ if(!infTouched)$('inf').value=INFL.rate;
 setMode(!!saved?.varMode);
 
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.q]=+b.dataset.i2;quiz()});
+let LC=null;
+function updRender(){const e=$('upd');if(!LC||!LC.banks){e.hidden=true;return}
+ const loc=lang==='en'?'en-AU':'pt-BR',tz='Australia/Sydney';
+ const f=iso=>{const d=new Date(iso);if(isNaN(d))return null;return{d:d.toLocaleDateString(loc,{timeZone:tz,day:'numeric',month:'numeric',year:'numeric'}),h:d.toLocaleTimeString(loc,{timeZone:tz,hour:'2-digit',minute:'2-digit'})}};
+ const b=f(LC.banks),n=LC.inflation&&f(LC.inflation);if(!b){e.hidden=true;return}
+ e.textContent=t({pt:`Taxas dos bancos conferidas em ${b.d} às ${b.h}`+(n?`; inflação em ${n.d} às ${n.h}`:'')+' (horário de Sydney).',en:`Bank rates checked on ${b.d} at ${b.h}`+(n?`; inflation on ${n.d} at ${n.h}`:'')+' (Sydney time).'});
+ e.hidden=false}
+fetch('data/last-check.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{LC=j;updRender()}).catch(()=>{});
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function themeBtn(){const d=isDark(),b=$('themeBtn');b.textContent=d?'☀️':'🌙';const l=d?t({pt:'Mudar para o tema claro',en:'Switch to light theme'}):t({pt:'Mudar para o tema escuro',en:'Switch to dark theme'});b.setAttribute('aria-label',l);b.title=l}
 $('themeBtn').addEventListener('click',()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wwTheme',n)}catch(e){}themeBtn()});
