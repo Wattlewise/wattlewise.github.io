@@ -40,6 +40,10 @@ a{color:var(--link)}
 .lang button{font:inherit;font-weight:600;font-size:15px;min-height:40px;min-width:52px;padding:6px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lead{font-size:17px;max-width:62ch}
+.donate{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.donate p{margin:0;flex:1 1 320px}
+.donate[hidden]{display:none}
+.donate .btn{text-decoration:none}
 .upd{font-size:14px;color:var(--mute);margin-top:-4px}
 .upd::before{content:"✓ ";color:var(--c-bn);font-weight:800}
 .nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:14px;font-weight:600}
@@ -358,6 +362,7 @@ footer{font-size:14px;color:var(--mute)}
 </dialog>
 
 <footer class="band alt">
+<div class="wrap donate" id="donate" hidden><p><b data-i="d_h">Gostou do WattleWise?</b> <span data-i="d_p">O site é gratuito e sem anúncios. Se quiser ajudar a mantê-lo assim, você pode fazer uma doação de qualquer valor. É opcional e não muda nada no que você vê.</span></p><a class="btn sm" id="donBtn" target="_blank" rel="noopener" data-i="d_b">Fazer uma doação</a></div>
 <div class="wrap" data-i="foot">
 <p><b>Informação geral, não é aconselhamento financeiro.</b> Este guia não considera seus objetivos, situação ou necessidades. Taxas, impostos e regras mudam: confirme no seu banco, no <a href="https://www.ato.gov.au">site da ATO</a> e no <a href="https://moneysmart.gov.au">Moneysmart</a> (site oficial do governo, gratuito). Para conselho personalizado, procure um consultor financeiro licenciado (com AFSL), que você pode verificar no <a href="https://moneysmart.gov.au/financial-advice/financial-advisers-register">registro oficial</a>. Veja também a nossa <a href="privacidade.html">política de privacidade</a>.</p>
 <p>Alíquotas usadas: tabela de residentes 2026–27 (0%, 15%, 30%, 37%, 45%) mais 2% de Medicare; não residentes: 10% retido sobre juros. Simplificado: ignora isenções e o escalonamento do Medicare para rendas baixas.</p>
@@ -368,6 +373,8 @@ footer{font-size:14px;color:var(--mute)}
 <script>
 /* Supabase settings: Project URL and the anon (public) key, from Supabase > Project Settings > API.
    Both are safe to publish. Leave empty to run in demo mode (sign-up saved only in the browser). */
+// Link da página de doação (Ko-fi etc.). Vazio = botão escondido.
+const DONATE_URL='';
 const WW_CONFIG={supabaseUrl:'https://bttwziawmoatsszajbld.supabase.co',supabaseKey:'sb_publishable_meJl2aQaRPVrzyzLregVHQ_l2LY6HYW'};
 </script>
 <script>
@@ -387,7 +394,7 @@ l_dep:'How much you plan to save each month',b_fix:'Same amount every month',b_v
 varhint:'Type how much you plan to save in each month of the year. The same pattern repeats in later years. Example filled in: more in July (tax refund), less in December and January.',
 b_copy:'Fill all with the fixed amount',b_ex:'Back to the example',
 mwarn:'Some months have no deposit. Bonus accounts that require a monthly deposit may pay only the base rate in those months.',
-l_inc:'Annual income (A$)',l_inf:'Inflation: how much prices rise per year (%)',l_incs:'Does this income include super?',at_sum:'What type of account do I have?',at_list:'<li><b>Everyday account:</b> the one linked to your debit card, used day to day. Pays almost no interest.</li><li><b>Savings, no bonus:</b> a separate account for saving, but you don’t follow the bank’s rules (or don’t know them). Pays little.</li><li><b>Savings, with bonus:</b> the same account, but you follow the rules every month (for example, deposit something and don’t withdraw). Pays much more.</li><li><b>Term deposit:</b> money locked away for an agreed time (for example, 12 months) at a guaranteed rate.</li>',at_p:'Not sure? Open your bank’s app: the account name shows on the home screen.',res_h:'Usually, people who have lived and worked in Australia for more than 6 months are residents. Not sure? Search “Am I a resident” on the <a href="https://www.ato.gov.au" target="_blank" rel="noopener">ATO website</a> (the Australian Taxation Office).',more_s:'More options',more_h:'Already filled in with common values. Adjust them for a more accurate result.',l_res:'Are you an Australian resident for tax?',l_yrs:'Simulate for',
+l_inc:'Annual income (A$)',l_inf:'Inflation: how much prices rise per year (%)',l_incs:'Does this income include super?',d_h:'Enjoying WattleWise?',d_p:'The site is free and ad-free. If you’d like to help keep it that way, you can make a donation of any amount. It’s optional and changes nothing in what you see.',d_b:'Make a donation',at_sum:'What type of account do I have?',at_list:'<li><b>Everyday account:</b> the one linked to your debit card, used day to day. Pays almost no interest.</li><li><b>Savings, no bonus:</b> a separate account for saving, but you don’t follow the bank’s rules (or don’t know them). Pays little.</li><li><b>Savings, with bonus:</b> the same account, but you follow the rules every month (for example, deposit something and don’t withdraw). Pays much more.</li><li><b>Term deposit:</b> money locked away for an agreed time (for example, 12 months) at a guaranteed rate.</li>',at_p:'Not sure? Open your bank’s app: the account name shows on the home screen.',res_h:'Usually, people who have lived and worked in Australia for more than 6 months are residents. Not sure? Search “Am I a resident” on the <a href="https://www.ato.gov.au" target="_blank" rel="noopener">ATO website</a> (the Australian Taxation Office).',more_s:'More options',more_h:'Already filled in with common values. Adjust them for a more accurate result.',l_res:'Are you an Australian resident for tax?',l_yrs:'Simulate for',
 k1:'Earns per month today (before tax)',k2:'Interest in year 1, after tax',k3:'What you gain above inflation, per year',
 cn1:'Figures are after tax on interest. Your tax on interest:',cn2:'The ETF line uses a long-run historical average, which is not guaranteed and swings a lot from year to year. Bank rates taken from official pages on 9 Dec 2026: check before deciding.',
 mes_h:'Month by month in the first year',
@@ -711,8 +718,8 @@ function setView(v,scroll){
  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
  calc();
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.dataset.t);calc();const tb=document.querySelector('.tabsbar');window.scrollTo({top:Math.min(window.scrollY,tb.offsetTop),behavior:'smooth'})});
-$('f').addEventListener('submit',e=>{e.preventDefault();setView('res',true)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!user&&TABS.find(x=>x[0]===b.dataset.t)?.[2])ev('2-tentou-aba-bloqueada');showTab(b.dataset.t);calc();const tb=document.querySelector('.tabsbar');window.scrollTo({top:Math.min(window.scrollY,tb.offsetTop),behavior:'smooth'})});
+$('f').addEventListener('submit',e=>{e.preventDefault();setView('res',true);ev('1-viu-resultado')});
 $('editBtn').addEventListener('click',()=>setView('form',true));
 $('legend').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;hid=hid.includes(k)?hid.filter(x=>x!==k):[...hid,k];calc()});
 $('infHint').addEventListener('click',e=>{if(e.target.id==='infReset'){$('inf').value=INFL.rate;infTouched=false;calc()}});
@@ -757,7 +764,7 @@ const ERR={pt:{inv:'E-mail ou senha incorretos.',exists:'Este e-mail já tem con
 const E=k=>ERR[lang][k];
 function friendly(err){const m=(err&&err.message||'').toLowerCase();return m.includes('invalid login')?E('inv'):m.includes('already')?E('exists'):m.includes('not confirmed')?E('conf'):m.includes('password')?E('pass'):m.includes('fetch')||m.includes('network')?E('net'):(err&&err.message)||E('net')}
 function openAuth(m){
- aMode=m;msg('amsg','');$('authF').hidden=false;$('npF').hidden=true;renderAuth();
+ aMode=m;msg('amsg','');if(m==='sign')ev('3-abriu-criar-conta');$('authF').hidden=false;$('npF').hidden=true;renderAuth();
  const d=$('authD');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}
  setTimeout(()=>(m==='sign'?$('uName'):$('uMail')).focus(),30);
 }
@@ -787,11 +794,13 @@ $('authF').addEventListener('submit',async e=>{
    const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{name,lang},emailRedirectTo:location.origin+location.pathname}});
    if(error)throw error;
    if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('already registered');
+   ev('4-cadastro-concluido');
    if(data.session)setUser(data.user);
    else msg('amsg',t({pt:`Quase lá! Enviamos um link para ${email}. Abra o e-mail e clique no link para ativar sua conta.`,en:`Almost there! We sent a link to ${email}. Open the email and click the link to activate your account.`}),true);
   }else{
    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
    if(error)throw error;
+   ev('login-feito');
    setUser(data.user);
   }
  }catch(err){msg('amsg',friendly(err))}
@@ -845,6 +854,9 @@ if(!infTouched)$('inf').value=INFL.rate;
 setMode(!!saved?.varMode);
 
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.q]=+b.dataset.i2;quiz()});
+// Contagem anônima de passos (GoatCounter): só números, nunca quem é a pessoa.
+function ev(name){const S=window._wwEv||(window._wwEv=new Set());if(S.has(name))return;S.add(name);try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+if(DONATE_URL){$('donBtn').href=DONATE_URL;$('donate').hidden=false;$('donBtn').addEventListener('click',()=>ev('doacao-clicou'))}
 let LC=null;
 function updRender(){const e=$('upd');if(!LC||!LC.banks){e.hidden=true;return}
  const loc=lang==='en'?'en-AU':'pt-BR',tz='Australia/Sydney';
