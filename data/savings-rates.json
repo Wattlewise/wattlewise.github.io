@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09",
+  "checked_at": "2026-12-24",
   "checked_tz": "Australia/Sydney",
   "note": "Savings: variable rates in % p.a. Term deposits: fixed 12-month standard rate, interest at maturity. All from each bank's official page. Updated daily by a scheduled Claude task; index.html (BANKS base/max/td/tdn, cond, note) is kept in sync.",
   "accounts": [
@@ -104,8 +104,8 @@
       "rates_effective": "2026-11-19",
       "source": "https://www.macquarie.com.au/everyday-banking/savings-account.html",
       "term_deposit_12m": {
-        "standard_rate": 5.5,
-        "notes": "5.40% above $1M; Digital TD min $25k, Macquarie TD min $5k",
+        "standard_rate": 5.45,
+        "notes": "5.35% above $1M; Digital TD min $25k, Macquarie TD min $5k",
         "min_deposit": 25000,
         "rates_effective": null,
         "source": "https://www.macquarie.com.au/everyday-banking/term-deposits.html"
